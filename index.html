@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心灵探索 — 综合心理测评中心</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f4f5fa;--card:#fff;--text:#1a1a2e;--sub:#6b7280;--accent:#6366f1;--accent2:#8b5cf6;--border:#e5e7eb;--shadow:0 4px 20px rgba(0,0,0,.05);--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+/* ========== NAV ========== */
+.topnav{background:#fff;border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.topnav-logo{font-size:1.15rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.topnav-right{display:flex;align-items:center;gap:12px}
+.nav-btn{padding:6px 16px;border-radius:10px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:.88rem;color:var(--text);transition:all .2s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nav-btn.primary:hover{background:var(--accent2)}
+.user-chip{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 12px 4px 4px;border-radius:24px;border:1.5px solid var(--border);background:#fff;font-size:.88rem;transition:all .2s}
+.user-chip:hover{border-color:var(--accent)}
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
+.user-menu{position:absolute;top:52px;right:16px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.1);overflow:hidden;display:none;min-width:180px;z-index:200}
+.user-menu.show{display:block}
+.user-menu-item{padding:12px 18px;cursor:pointer;font-size:.9rem;transition:background .15s;display:flex;align-items:center;gap:10px}
+.user-menu-item:hover{background:var(--bg)}
+/* ========== AUTH MODAL ========== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:500;display:none;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:20px;padding:40px 32px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.15);animation:fadeIn .3s}
+.modal h2{font-size:1.4rem;text-align:center;margin-bottom:4px}
+.modal p{text-align:center;color:var(--sub);font-size:.9rem;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px;color:#374151}
+.form-input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:.95rem;transition:border .2s;outline:none;color:var(--text)}
+.form-input:focus{border-color:var(--accent)}
+.form-submit{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:1rem;font-weight:600;cursor:pointer;margin-top:8px;transition:all .2s}
+.form-submit:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(99,102,241,.3)}
+.form-switch{text-align:center;margin-top:16px;font-size:.88rem;color:var(--sub)}
+.form-switch a{color:var(--accent);cursor:pointer;font-weight:500}
+.form-error{color:#ef4444;font-size:.82rem;margin-top:4px;display:none}
+/* ========== HEADER ========== */
+.hero{background:linear-gradient(135deg,#6366f1,#8b5cf6,#a855f7);padding:40px 24px 32px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 60%);animation:fl 8s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+.hero h1{font-size:1.8rem;font-weight:700;margin-bottom:4px;position:relative}
+.hero p{font-size:.92rem;opacity:.85;position:relative}
+.container{max-width:860px;margin:0 auto;padding:0 16px 60px}
+/* ========== CATEGORY TABS ========== */
+.cat-tabs{display:flex;gap:8px;padding:20px 0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tab{padding:8px 18px;border-radius:24px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:.88rem;white-space:nowrap;transition:all .2s;flex-shrink:0;font-weight:500}
+.cat-tab:hover{border-color:var(--accent);color:var(--accent)}
+.cat-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* ========== CATEGORY SECTION ========== */
+.cat-section{margin-bottom:24px}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:0 4px}
+.cat-header h2{font-size:1.05rem;font-weight:600}
+.cat-header span{font-size:.82rem;color:var(--sub)}
+/* ========== TEST CARDS ========== */
+.test-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.test-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);cursor:pointer;transition:all .3s;border:1px solid var(--border);display:flex;align-items:center;gap:16px;position:relative}
+.test-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(99,102,241,.12);border-color:var(--accent)}
+.test-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.test-card-info h3{font-size:1rem;font-weight:600;margin-bottom:2px}
+.test-card-info p{font-size:.82rem;color:var(--sub)}
+.test-meta{display:flex;gap:8px;margin-top:6px}
+.test-meta span{font-size:.72rem;color:var(--sub);background:var(--bg);padding:2px 8px;border-radius:16px}
+.done-badge{position:absolute;top:12px;right:12px;font-size:.72rem;padding:2px 10px;border-radius:12px;background:#dcfce7;color:#16a34a;font-weight:600}
+/* ========== QUIZ VIEW ========== */
+.view{display:none}.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);cursor:pointer;margin:20px 0 16px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);transition:all .2s}
+.back-btn:hover{color:var(--accent);border-color:var(--accent)}
+.progress-wrap{background:var(--border);border-radius:20px;height:5px;margin-bottom:20px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px;transition:width .4s}
+.progress-text{font-size:.8rem;color:var(--sub);margin-bottom:6px;text-align:right}
+.question-card{background:var(--card);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);border:1px solid var(--border);animation:fadeIn .3s}
+.question-card h3{font-size:1.1rem;font-weight:600;margin-bottom:20px;line-height:1.6;text-align:center}
+.options{display:flex;flex-direction:column;gap:8px}
+.option-btn{padding:13px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;font-size:.92rem;text-align:left;transition:all .2s;color:var(--text)}
+.option-btn:hover{border-color:var(--accent);background:#f0f0ff}
+/* ========== LIKERT SCALE ========== */
+.likert-wrap{margin-top:8px}
+.likert-labels{display:flex;justify-content:space-between;margin-bottom:10px;font-size:.82rem;font-weight:600}
+.likert-labels span:first-child{color:#33a474}
+.likert-labels span:last-child{color:#7c3aed}
+.likert-scale{display:flex;justify-content:center;align-items:center;gap:10px}
+.likert-btn{border-radius:50%;border:2.5px solid;cursor:pointer;transition:all .25s;position:relative}
+.likert-btn:hover{transform:scale(1.2);opacity:.85}
+.likert-btn.s3{width:44px;height:44px}.likert-btn.s2{width:36px;height:36px}.likert-btn.s1{width:30px;height:30px}.likert-btn.s0{width:26px;height:26px}
+.likert-btn.g3{border-color:#33a474;background:transparent}.likert-btn.g3:hover,.likert-btn.g3.sel{background:#33a474}
+.likert-btn.g2{border-color:#4db88a;background:transparent}.likert-btn.g2:hover,.likert-btn.g2.sel{background:#4db88a}
+.likert-btn.g1{border-color:#85cca8;background:transparent}.likert-btn.g1:hover,.likert-btn.g1.sel{background:#85cca8}
+.likert-btn.gn{border-color:#c4c4c4;background:transparent}.likert-btn.gn:hover,.likert-btn.gn.sel{background:#c4c4c4}
+.likert-btn.p1{border-color:#b498d1;background:transparent}.likert-btn.p1:hover,.likert-btn.p1.sel{background:#b498d1}
+.likert-btn.p2{border-color:#9368c0;background:transparent}.likert-btn.p2:hover,.likert-btn.p2.sel{background:#9368c0}
+.likert-btn.p3{border-color:#7c3aed;background:transparent}.likert-btn.p3:hover,.likert-btn.p3.sel{background:#7c3aed}
+/* ========== RESULTS ========== */
+.result-card{background:var(--card);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
+.result-title{font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:4px}
+.result-subtitle{text-align:center;color:var(--sub);font-size:.92rem;margin-bottom:20px}
+.result-badge{display:block;text-align:center;margin:0 auto 16px}
+.result-badge span{display:inline-block;padding:8px 24px;border-radius:28px;font-weight:700;font-size:1.15rem;color:#fff}
+.chart-wrap{position:relative;max-width:380px;height:280px;margin:16px auto}
+.desc-block{margin-top:14px;padding:16px;background:var(--bg);border-radius:12px}
+.desc-block h4{font-size:.95rem;font-weight:600;margin-bottom:6px;color:var(--accent)}
+.desc-block p{font-size:.88rem;color:#4b5563;line-height:1.7}
+.dimension-row{display:flex;align-items:center;margin-bottom:12px}
+.dim-left,.dim-right{width:36px;font-size:.8rem;font-weight:700;flex-shrink:0}
+.dim-left{text-align:right;padding-right:8px}
+.dim-right{text-align:left;padding-left:8px}
+.dim-bar-wrap{flex:1;display:flex;height:26px;background:#e5e7eb;border-radius:13px;overflow:hidden}
+.dim-bar-left,.dim-bar-right{height:100%;display:flex;align-items:center;font-size:.72rem;color:#fff;font-weight:600;transition:width .8s}
+.dim-bar-left{justify-content:flex-end;padding-right:6px;border-radius:13px 0 0 13px}
+.dim-bar-right{justify-content:flex-start;padding-left:6px;border-radius:0 13px 13px 0}
+.trait-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.trait-label{min-width:70px;font-size:.85rem;font-weight:500;text-align:right}
+.trait-track{flex:1;height:8px;background:#e5e7eb;border-radius:8px;overflow:hidden}
+.trait-fill{height:100%;border-radius:8px;transition:width 1s}
+.trait-value{min-width:36px;font-size:.82rem;color:var(--sub)}
+.restart-btn{display:block;width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s;margin-top:12px}
+.restart-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(99,102,241,.3)}
+.home-btn{display:block;width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.95rem;font-weight:500;cursor:pointer;transition:all .2s;margin-top:8px}
+.home-btn:hover{border-color:var(--accent);color:var(--accent)}
+/* ========== PROFILE ========== */
+.profile-header{background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:var(--radius);padding:28px;color:#fff;margin:20px 0 16px;display:flex;align-items:center;gap:20px}
+.profile-avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);flex-shrink:0}
+.profile-info h2{font-size:1.2rem;margin-bottom:2px}
+.profile-info p{font-size:.88rem;opacity:.85}
+.profile-tabs{display:flex;gap:6px;margin-bottom:16px}
+.profile-tab{padding:8px 18px;border-radius:10px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:.88rem;transition:all .2s;font-weight:500}
+.profile-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.history-item{background:#fff;border-radius:12px;padding:16px;border:1px solid var(--border);margin-bottom:8px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s}
+.history-item:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.history-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.history-info{flex:1}
+.history-info h4{font-size:.92rem;font-weight:600;margin-bottom:2px}
+.history-info p{font-size:.78rem;color:var(--sub)}
+.history-result{font-size:.82rem;font-weight:600;padding:4px 12px;border-radius:16px;background:var(--bg)}
+/* ========== REPORT ========== */
+.report-progress{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:20px;background:#fff;border-radius:var(--radius);border:1px solid var(--border)}
+.report-ring{position:relative;width:70px;height:70px;flex-shrink:0}
+.report-ring canvas{width:70px!important;height:70px!important}
+.report-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:var(--accent)}
+.report-ring-text small{font-size:.65rem;color:var(--sub);font-weight:400}
+.report-section{background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:20px;margin-bottom:12px}
+.report-section h3{font-size:1rem;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.report-section p{font-size:.88rem;color:#4b5563;line-height:1.7;margin-bottom:8px}
+.report-section p:last-child{margin-bottom:0}
+.advice-card{background:linear-gradient(135deg,#f0f0ff,#fdf2f8);border-radius:12px;padding:14px 16px;margin-bottom:8px;font-size:.88rem;line-height:1.6;color:#374151;border-left:3px solid var(--accent)}
+.report-locked{text-align:center;padding:40px 20px;color:var(--sub)}
+.report-locked p{font-size:.9rem;margin-bottom:4px}
+.report-chart-wrap{max-width:350px;height:260px;margin:12px auto}
+.test-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.test-badge-item{font-size:.75rem;padding:3px 10px;border-radius:12px;display:flex;align-items:center;gap:4px}
+@media(min-width:600px){.test-grid{grid-template-columns:1fr 1fr}.likert-scale{gap:14px}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-logo">心灵探索</div>
+  <div class="topnav-right" id="nav-right"></div>
+</nav>
+<div class="user-menu" id="user-menu"></div>
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal" id="auth-content"></div>
+</div>
+<div id="app-root"></div>
+<script>
+/* =============================== DATA =============================== */
+const CATEGORIES=[
+  {id:'all',name:'全部',icon:'📋'},
+  {id:'personality',name:'性格探索',icon:'🧠',color:'#6366f1',desc:'探索你的人格特质与思维模式'},
+  {id:'career',name:'职业发展',icon:'💼',color:'#10b981',desc:'发现你的职业倾向与发展方向'},
+  {id:'emotion',name:'情感关系',icon:'💕',color:'#ec4899',desc:'了解你在亲密关系中的模式'},
+  {id:'mental',name:'心理素质',icon:'🎭',color:'#8b5cf6',desc:'评估你的心理能量与情绪智力'}
+];
+
+const TESTS=[
+/* ==================== MBTI 60 QUESTIONS ==================== */
+{
+  id:'mbti',name:'MBTI 16型人格',desc:'参考16Personalities标准量表，60道题全面评估你的性格类型',icon:'🧠',color:'#6366f1',category:'personality',time:'10-15分钟',mode:'likert',
+  questions:[
+    {t:'你经常主动结交新朋友。',dim:'EI',dir:1},
+    {t:'你把很多空闲时间花在探索各种引起你兴趣的话题上。',dim:'SN',dir:-1},
+    {t:'看到别人哭泣很容易让你也想哭。',dim:'TF',dir:-1},
+    {t:'你经常为备选方案再准备一个备选方案。',dim:'JP',dir:1},
+    {t:'即使压力很大，你通常也能保持冷静。',dim:'AT',dir:1},
+    {t:'在社交场合中，你很少主动向新认识的人介绍自己，大多时候只和认识的人交谈。',dim:'EI',dir:-1},
+    {t:'你更喜欢完全完成一个项目后再开始另一个。',dim:'JP',dir:1},
+    {t:'你是一个非常感性的人。',dim:'TF',dir:-1},
+    {t:'你喜欢使用日程表和清单等组织工具。',dim:'JP',dir:1},
+    {t:'即使一个小错误也会让你质疑自己的整体能力和知识。',dim:'AT',dir:-1},
+    {t:'你觉得走向一个有趣的陌生人并主动搭话是件很自在的事。',dim:'EI',dir:1},
+    {t:'你对讨论创意作品的各种解读和分析不太感兴趣。',dim:'SN',dir:1},
+    {t:'你更倾向于跟随理性而非内心感受。',dim:'TF',dir:1},
+    {t:'你通常更喜欢想做什么就做什么，而不是规划特定的日常安排。',dim:'JP',dir:-1},
+    {t:'你很少担心自己给别人留下了怎样的印象。',dim:'AT',dir:1},
+    {t:'你喜欢参加集体活动。',dim:'EI',dir:1},
+    {t:'你喜欢那些需要自己去想象结局的书籍和电影。',dim:'SN',dir:-1},
+    {t:'比起自己的成就，帮助他人取得成功更让你快乐。',dim:'TF',dir:-1},
+    {t:'你对太多事情感兴趣，以至于很难选择下一步该尝试什么。',dim:'JP',dir:-1},
+    {t:'你容易担心事情会变糟。',dim:'AT',dir:-1},
+    {t:'你在团体中会避免担任领导角色。',dim:'EI',dir:-1},
+    {t:'你绝对不是一个有艺术天赋的人。',dim:'SN',dir:1},
+    {t:'你认为如果人们更多依赖理性而非感情，世界会变得更好。',dim:'TF',dir:1},
+    {t:'你喜欢先完成该做的事，再让自己放松。',dim:'JP',dir:1},
+    {t:'你喜欢看别人争论。',dim:'AT',dir:1},
+    {t:'你倾向于避免引人注目。',dim:'EI',dir:-1},
+    {t:'你的情绪变化很快。',dim:'AT',dir:-1},
+    {t:'你对不如你有效率的人缺乏耐心。',dim:'TF',dir:1},
+    {t:'你经常在最后一刻才完成事情。',dim:'JP',dir:-1},
+    {t:'你一直对"死后会发生什么"这个问题充满好奇。',dim:'SN',dir:-1},
+    {t:'你通常更喜欢和别人在一起，而不是独处。',dim:'EI',dir:1},
+    {t:'当讨论变得高度理论化时，你会感到无聊或失去兴趣。',dim:'SN',dir:1},
+    {t:'你很容易对经历与自己截然不同的人产生共情。',dim:'TF',dir:-1},
+    {t:'你通常会尽可能推迟做最终决定。',dim:'JP',dir:-1},
+    {t:'你很少对自己做过的选择产生怀疑。',dim:'AT',dir:1},
+    {t:'漫长而疲惫的一周后，一场热闹的社交活动正是你所需要的。',dim:'EI',dir:1},
+    {t:'你喜欢参观艺术博物馆。',dim:'SN',dir:-1},
+    {t:'你经常很难理解他人的感受。',dim:'TF',dir:1},
+    {t:'你喜欢每天都有一个待办事项清单。',dim:'JP',dir:1},
+    {t:'你很少感到不安全。',dim:'AT',dir:1},
+    {t:'你会尽量避免打电话。',dim:'EI',dir:-1},
+    {t:'你经常花很多时间试图理解与自己截然不同的观点。',dim:'SN',dir:-1},
+    {t:'在社交圈中，你经常是主动联系朋友和发起活动的那个人。',dim:'EI',dir:1},
+    {t:'如果你的计划被打断，你的首要任务是尽快回到正轨。',dim:'JP',dir:1},
+    {t:'你仍然会为很久以前犯过的错误而烦恼。',dim:'AT',dir:-1},
+    {t:'你很少思考人类存在的原因或生命的意义。',dim:'SN',dir:1},
+    {t:'你的情绪更多地控制着你，而不是你控制着它们。',dim:'AT',dir:-1},
+    {t:'你会非常小心不让别人难堪，即使那完全是他们的错。',dim:'TF',dir:-1},
+    {t:'你的工作方式更接近灵感爆发式的，而非有组织的持续努力。',dim:'JP',dir:-1},
+    {t:'当有人对你评价很高时，你会想知道他们多久会对你感到失望。',dim:'AT',dir:-1},
+    {t:'你会喜欢一份大部分时间需要独自工作的工作。',dim:'EI',dir:-1},
+    {t:'你认为思考抽象的哲学问题是浪费时间。',dim:'SN',dir:1},
+    {t:'相比安静私密的场所，你更被热闹繁忙的氛围所吸引。',dim:'EI',dir:1},
+    {t:'你一眼就能看出某人的感受。',dim:'TF',dir:-1},
+    {t:'你经常感到不堪重负。',dim:'AT',dir:-1},
+    {t:'你有条不紊地完成事情，不会跳过任何步骤。',dim:'JP',dir:1},
+    {t:'你对被标记为"有争议"的事物非常好奇。',dim:'SN',dir:-1},
+    {t:'如果你觉得别人更需要，你会把一个好机会让给他人。',dim:'TF',dir:-1},
+    {t:'你在截止日期方面经常有困难。',dim:'JP',dir:-1},
+    {t:'你相信事情最终会好起来的。',dim:'AT',dir:1}
+  ],
+  calc(ans){
+    const scores={EI:0,SN:0,TF:0,JP:0,AT:0},counts={EI:0,SN:0,TF:0,JP:0,AT:0};
+    this.questions.forEach((q,i)=>{
+      const agree=4-ans[i]; // +3(agree) to -3(disagree)
+      scores[q.dim]+=agree*q.dir;
+      counts[q.dim]++;
+    });
+    const dims={};
+    for(const[d,s]of Object.entries(scores)){
+      const mx=counts[d]*3;
+      const fp=Math.round(50+(s/mx)*50);
+      dims[d]={firstPct:Math.max(1,Math.min(99,fp)),secondPct:Math.max(1,Math.min(99,100-fp))};
+    }
+    const type=(dims.EI.firstPct>=50?'E':'I')+(dims.SN.firstPct>=50?'S':'N')+(dims.TF.firstPct>=50?'T':'F')+(dims.JP.firstPct>=50?'J':'P');
+    const identity=dims.AT.firstPct>=50?'A':'T';
+    return{type,identity,dims};
+  },
+  render(r){
+    const info=MBTI_INFO[r.type]||{title:r.type,desc:'独特的人格类型。'};
+    const dimNames={EI:['外向 E','内向 I'],SN:['现实 S','直觉 N'],TF:['理性 T','情感 F'],JP:['计划 J','展望 P']};
+    const dimColors={EI:['#4298b4','#4298b4'],SN:['#e4ae3a','#e4ae3a'],TF:['#33a474','#33a474'],JP:['#88619a','#88619a']};
+    let h=`<div class="result-card"><div class="result-title">MBTI 人格类型</div><div class="result-subtitle">你的人格类型是</div>
+    <div class="result-badge"><span style="background:linear-gradient(135deg,#6366f1,#a855f7);font-size:1.5rem;padding:12px 32px;letter-spacing:3px">${r.type}-${r.identity}</span></div>
+    <p style="text-align:center;font-size:1rem;font-weight:500;margin-bottom:20px">${info.title}</p>`;
+    ['EI','SN','TF','JP'].forEach(d=>{
+      const fp=r.dims[d].firstPct,sp=r.dims[d].secondPct;
+      const c=dimColors[d];
+      h+=`<div class="dimension-row"><div class="dim-left">${dimNames[d][0]}</div><div class="dim-bar-wrap">
+      <div class="dim-bar-left" style="width:${fp}%;background:${c[0]}">${fp>20?fp+'%':''}</div>
+      <div class="dim-bar-right" style="width:${sp}%;background:${c[1]}80">${sp>20?sp+'%':''}</div>
+      </div><div class="dim-right">${dimNames[d][1]}</div></div>`;
+    });
+    const atp=r.dims.AT.firstPct,att=r.dims.AT.secondPct;
+    h+=`<div style="margin-top:12px;padding:12px 16px;background:var(--bg);border-radius:10px;font-size:.85rem">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-weight:600">身份认同</span><span style="color:var(--sub)">${r.identity==='A'?'自信型 (A)':'波动型 (T)'} ${Math.max(atp,att)}%</span></div>
+    <div style="height:6px;background:#e5e7eb;border-radius:6px;overflow:hidden"><div style="height:100%;width:${atp}%;background:${r.identity==='A'?'#33a474':'#8b5cf6'};border-radius:6px"></div></div></div>`;
+    h+=`<div class="desc-block"><h4>人格解读</h4><p>${info.desc}</p></div>`;
+    const strs={E:'善于社交与团队协作，从人际互动中获得能量',I:'独立思考能力强，专注力出色，观察力敏锐',S:'务实可靠，注重细节，善于处理具体问题',N:'富有远见和创造力，善于发现事物之间的联系',T:'逻辑分析能力强，客观公正，决策果断',F:'同理心强，善于理解他人感受，重视和谐',J:'执行力强，做事有条理，目标明确',P:'灵活应变，善于发现新机会，适应力强'};
+    const grws={E:'可以培养独处与深度反思的能力，留出自我充电的空间',I:'尝试主动拓展社交圈，有意识地练习外在表达与沟通',S:'多关注长远趋势和抽象联系，培养战略性思维',N:'在追求创意的同时也要注重执行细节和务实落地',T:'在追求效率的同时多关注他人的情感需求和人际和谐',F:'在决策时增加客观分析的权重，避免过度受情感影响',J:'提升灵活性，学会接纳不确定性和计划外的变化',P:'加强时间管理和计划执行能力，为重要目标设定截止日期'};
+    h+=`<div class="desc-block"><h4>💪 核心优势</h4><p>${r.type.split('').map(l=>strs[l]).join('；')}。这些特质的组合使你在面对挑战时拥有独特的应对方式。</p></div>`;
+    h+=`<div class="desc-block"><h4>🌱 成长建议</h4><p>${r.type.split('').map(l=>grws[l]).join('；')}。成长不是改变本性，而是在保持优势的同时拓展你的能力边界。</p></div>`;
+    const rels={EF:'你在关系中热情主动，善于表达感情，渴望深度的情感连接。你是天生的关系维护者，能为身边的人带来温暖与支持。建议在热情付出的同时也留出空间倾听对方的需求。',ET:'你在关系中直率坦诚，善于发现和解决问题。你的可靠和理性让人感到安心。不过也建议在沟通中多关注伴侣和朋友的情感需求，有时人们需要的不是解决方案而是被理解。',IF:'你内敛而深情，虽然不善外在表达但内心世界丰富而温暖。你重视关系的深度和真诚，少数几段深厚的感情远比众多泛泛之交更让你满足。建议适时主动表达你的感受，让身边人更了解真实的你。',IT:'你在关系中理性独立，以深思熟虑和忠诚著称。你可能不会轻易表达情感，但一旦建立信任就是最坚定的伙伴。建议有意识地练习情感表达，分享你内心的想法能拉近与他人的心理距离。'};
+    h+=`<div class="desc-block"><h4>❤️ 关系模式</h4><p>${rels[r.type[0]+r.type[2]]}</p></div>`;
+    const workStyles={EJ:'你在工作中善于领导和组织团队，目标导向且执行力强。适合管理、项目推进和需要团队协作的岗位。',EP:'你在工作中充满活力和创造力，善于应对变化和把握新机会。适合需要灵活应变和创意发挥的岗位。',IJ:'你在工作中专注高效、做事有条理，善于深度分析和独立完成复杂任务。适合需要精细工作和战略规划的岗位。',IP:'你在工作中深思熟虑、追求创新，善于独立探索和发现新的可能性。适合研究、创意和需要深度思考的岗位。'};
+    h+=`<div class="desc-block"><h4>💼 工作风格</h4><p>${workStyles[r.type[0]+r.type[3]]}</p></div>`;
+    h+=`</div>`;
+    return h;
+  }
+},
+/* ==================== ATTACHMENT ==================== */
+{
+  id:'attachment',name:'依恋人格测试',desc:'了解你在亲密关系中的依恋模式',icon:'💕',color:'#ec4899',category:'emotion',time:'4-6分钟',mode:'choice',
+  questions:[
+    {t:'当伴侣没有及时回复消息时，你会？',o:[{l:'不太在意，相信对方在忙',v:'secure'},{l:'有些焦虑，反复查看手机',v:'anxious'},{l:'觉得无所谓，自己做自己的',v:'avoidant'},{l:'既焦虑又想假装不在乎',v:'fearful'}]},
+    {t:'你觉得在关系中依赖对方是？',o:[{l:'很正常，这是信任的表现',v:'secure'},{l:'想依赖但害怕被抛弃',v:'anxious'},{l:'应该尽量避免依赖',v:'avoidant'},{l:'矛盾的，想靠近又想保持距离',v:'fearful'}]},
+    {t:'和伴侣发生冲突后你通常？',o:[{l:'冷静沟通解决问题',v:'secure'},{l:'害怕对方会离开自己',v:'anxious'},{l:'需要独处冷静很久',v:'avoidant'},{l:'想沟通又怕暴露脆弱',v:'fearful'}]},
+    {t:'对你来说，亲密关系意味着？',o:[{l:'安全感和彼此成长',v:'secure'},{l:'时刻需要确认对方的爱',v:'anxious'},{l:'有时会让人感到窒息',v:'avoidant'},{l:'既渴望又恐惧的东西',v:'fearful'}]},
+    {t:'当伴侣表达需要空间时？',o:[{l:'理解并给予尊重',v:'secure'},{l:'不安，觉得是在疏远自己',v:'anxious'},{l:'松一口气，自己也需要空间',v:'avoidant'},{l:'表面同意但内心不安',v:'fearful'}]},
+    {t:'你在关系中最害怕的是？',o:[{l:'我很少对关系感到害怕',v:'secure'},{l:'被抛弃或不被爱',v:'anxious'},{l:'失去自由和独立性',v:'avoidant'},{l:'被伤害或完全暴露自己',v:'fearful'}]},
+    {t:'恋爱初期你通常？',o:[{l:'自然地逐渐加深感情',v:'secure'},{l:'很快就投入全部热情',v:'anxious'},{l:'保持一定距离观察',v:'avoidant'},{l:'忽冷忽热不稳定',v:'fearful'}]},
+    {t:'伴侣对你说"我爱你"时？',o:[{l:'开心并自然地回应',v:'secure'},{l:'非常感动想听更多',v:'anxious'},{l:'有些不自在',v:'avoidant'},{l:'开心但不敢相信',v:'fearful'}]},
+    {t:'分手后你通常？',o:[{l:'虽难过但能慢慢调整',v:'secure'},{l:'很长时间无法走出来',v:'anxious'},{l:'很快就能恢复正常',v:'avoidant'},{l:'反复纠结又逃避面对',v:'fearful'}]},
+    {t:'你觉得理想的亲密关系是？',o:[{l:'独立又相互支持',v:'secure'},{l:'时刻在一起分享一切',v:'anxious'},{l:'保持各自空间为主',v:'avoidant'},{l:'不确定自己想要什么',v:'fearful'}]},
+    {t:'当你生病或脆弱时？',o:[{l:'愿意让伴侣照顾自己',v:'secure'},{l:'很需要伴侣的关心陪伴',v:'anxious'},{l:'不想让人看到自己脆弱',v:'avoidant'},{l:'想要关心又不好意思开口',v:'fearful'}]},
+    {t:'对方和异性朋友互动时？',o:[{l:'信任对方不会太担心',v:'secure'},{l:'会感到嫉妒和不安',v:'anxious'},{l:'觉得无所谓各自社交',v:'avoidant'},{l:'在意但不敢表达',v:'fearful'}]},
+    {t:'在关系中你的自我价值感？',o:[{l:'比较稳定不太受影响',v:'secure'},{l:'很大程度取决于对方态度',v:'anxious'},{l:'保持独立不受关系影响',v:'avoidant'},{l:'常常自我怀疑',v:'fearful'}]},
+    {t:'你如何看待承诺？',o:[{l:'自然而然水到渠成',v:'secure'},{l:'迫不及待想确定关系',v:'anxious'},{l:'会犹豫很久难以承诺',v:'avoidant'},{l:'害怕承诺又害怕不承诺',v:'fearful'}]},
+    {t:'伴侣与你意见不同时？',o:[{l:'可以理性讨论求同存异',v:'secure'},{l:'容易把分歧当成不爱的信号',v:'anxious'},{l:'懒得争论各持己见',v:'avoidant'},{l:'表面妥协内心纠结',v:'fearful'}]}
+  ],
+  calc(ans){ const c={secure:0,anxious:0,avoidant:0,fearful:0};ans.forEach(a=>c[a]++);const t=ans.length;const pcts=Object.entries(c).map(([k,v])=>({key:k,pct:Math.round(v/t*100),raw:v}));pcts.sort((a,b)=>b.pct-a.pct);return{scores:c,pcts,primary:pcts[0].key};},
+  render(r){
+    const names={secure:'安全型',anxious:'焦虑型',avoidant:'回避型',fearful:'恐惧回避型'};
+    const clrs={secure:'#10b981',anxious:'#f59e0b',avoidant:'#6366f1',fearful:'#ec4899'};
+    const descs={secure:'你在亲密关系中表现出健康的安全依恋。你能够信任伴侣，坦然面对亲密与独立之间的平衡。你不害怕表达自己的需求，也能给予对方足够的空间。你的安全感来自内心的稳定，而非外在的确认。',anxious:'你在关系中倾向于焦虑依恋。你非常渴望亲密和确认，可能会担心伴侣是否真的爱你。你对关系中的细微变化非常敏感，常常需要通过对方的回应来确认自己的价值。这并非你的缺陷，而是你内心深处对连接的强烈渴望。',avoidant:'你在关系中倾向于回避依恋。你高度重视独立和个人空间，可能在面对深层情感交流时感到不适甚至想要退缩。你往往把自力更生视为美德，但有时会让身边的人觉得你难以亲近。',fearful:'你在关系中表现出恐惧回避型依恋。你内心深处渴望亲密关系，但同时又害怕被伤害和被拒绝。你可能在关系中表现出忽冷忽热的状态——想靠近却又不自觉地推开。这种矛盾让你在感情中常常感到疲惫。'};
+    let h=`<div class="result-card"><div class="result-title">依恋人格</div><div class="result-subtitle">你的主要依恋类型是</div>
+    <div class="result-badge"><span style="background:${clrs[r.primary]}">${names[r.primary]}</span></div>
+    <div class="chart-wrap"><canvas id="att-chart"></canvas></div>
+    <div class="desc-block"><h4>${names[r.primary]}</h4><p>${descs[r.primary]}</p></div>`;
+    const origins={secure:'安全型依恋通常形成于童年时期得到了稳定、一致的情感回应。你的照顾者能够敏锐地察觉并满足你的需求，让你建立了"我是值得被爱的，他人是可以信赖的"这一核心信念。',anxious:'焦虑型依恋可能源于童年时期照顾者不太一致的情感回应——有时非常温暖，有时又情感缺席。这让你学会了通过更强烈的情感表达来争取关注，也让你对被抛弃格外敏感。',avoidant:'回避型依恋可能源于童年时期情感需求不被重视或被鼓励"独立坚强"。你早早学会了压抑情感需求，用自我独立来保护自己不受伤害。',fearful:'恐惧回避型依恋可能源于童年时期的复杂经历——你的照顾者既是安全感的来源，又可能是恐惧的来源。这种矛盾的体验让你对亲密关系既渴望又恐惧。'};
+    h+=`<div class="desc-block"><h4>🔍 形成背景</h4><p>${origins[r.primary]}</p></div>`;
+    const tips={secure:'继续保持你的安全依恋特质：信任伴侣、开放沟通、维护健康边界。你也可以成为身边不安全依恋类型朋友的安全港湾，用你的稳定能量影响他们。当然，安全型也不是完美无缺——注意避免在关系中过于理所当然，持续投入和经营依然重要。',anxious:'<strong>练习自我安抚：</strong>当焦虑感升起时，先深呼吸，问自己"这是事实还是我的猜测？"学会区分真实威胁和内心投射。<br><strong>建立内在安全感：</strong>培养自己的兴趣爱好和独立社交圈，你的价值不取决于伴侣的每一个回应。<br><strong>坦诚沟通：</strong>用"我感到..."的方式表达需求，而不是通过试探或指责来获得确认。',avoidant:'<strong>小步骤开放：</strong>每天尝试向亲近的人分享一件小事和你的感受，逐步打开心扉。<br><strong>识别回避模式：</strong>当你感到想要退缩时，停下来问自己"我在害怕什么？"这种觉察本身就是进步。<br><strong>重新定义脆弱：</strong>展示脆弱不是软弱的表现，而是建立深层连接的勇气。',fearful:'<strong>寻求专业支持：</strong>恐惧回避型依恋的改善通常需要专业心理咨询的引导，这不是软弱而是智慧的选择。<br><strong>安全的小尝试：</strong>从低风险的社交关系开始，逐步建立信任体验，积累正面的关系记忆。<br><strong>自我觉察：</strong>当你感到矛盾时（想靠近又想逃跑），试着停下来感受这个时刻，不必立即做出反应。'};
+    h+=`<div class="desc-block"><h4>💡 改善建议</h4><p>${tips[r.primary]}</p></div>`;
+    const partnerTips={secure:'与不同依恋类型的伴侣相处时，你的稳定能量是宝贵的资源。对焦虑型伴侣多给予主动的确认和安慰；对回避型伴侣给予空间但保持温和的邀请；记住你的安全感是关系的基石。',anxious:'如果伴侣是回避型，你们容易陷入"追-逃"的循环。关键是学会给予空间而非更紧地追赶。如果伴侣也是焦虑型，你们需要一起建立除了对方之外的安全感来源。',avoidant:'如果伴侣是焦虑型，理解他们的"粘人"是对爱的渴望而非控制。如果伴侣也是回避型，你们可能关系平静但缺乏深度，可以尝试一起做情感亲密度练习。',fearful:'无论伴侣是什么类型，坦诚告诉对方你的模式和恐惧是重要的第一步。安全型的伴侣对你的治愈最有帮助——他们一致而稳定的爱能逐渐重塑你对关系的信念。'};
+    h+=`<div class="desc-block"><h4>💕 伴侣相处提示</h4><p>${partnerTips[r.primary]}</p></div></div>`;return h;
+  },
+  afterRender(r){const names={secure:'安全型',anxious:'焦虑型',avoidant:'回避型',fearful:'恐惧回避型'};const clrs=['#10b981','#f59e0b','#6366f1','#ec4899'];const labels=Object.keys(r.scores).map(k=>names[k]);const data=Object.values(r.scores);new Chart(document.getElementById('att-chart'),{type:'radar',data:{labels,datasets:[{label:'得分',data,backgroundColor:'rgba(99,102,241,.2)',borderColor:'#6366f1',pointBackgroundColor:clrs,pointRadius:5,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:Math.max(...data)+2,ticks:{display:false},pointLabels:{font:{size:13,weight:'600'}}}},plugins:{legend:{display:false}}}});}
+},
+/* ==================== BIG FIVE ==================== */
+{
+  id:'bigfive',name:'大五人格测试',desc:'全球最权威的人格模型，评估五大核心特质',icon:'⭐',color:'#f59e0b',category:'personality',time:'5-8分钟',mode:'choice',
+  questions:[
+    {t:'你喜欢尝试新的、未知的事物？',o:[{l:'非常同意',v:'O5'},{l:'比较同意',v:'O4'},{l:'一般',v:'O3'},{l:'不太同意',v:'O2'},{l:'不同意',v:'O1'}]},
+    {t:'你对艺术和美有很强的感受力？',o:[{l:'非常同意',v:'O5'},{l:'比较同意',v:'O4'},{l:'一般',v:'O3'},{l:'不太同意',v:'O2'},{l:'不同意',v:'O1'}]},
+    {t:'你喜欢思考抽象的哲学问题？',o:[{l:'非常同意',v:'O5'},{l:'比较同意',v:'O4'},{l:'一般',v:'O3'},{l:'不太同意',v:'O2'},{l:'不同意',v:'O1'}]},
+    {t:'你做事有条理，注重细节？',o:[{l:'非常同意',v:'C5'},{l:'比较同意',v:'C4'},{l:'一般',v:'C3'},{l:'不太同意',v:'C2'},{l:'不同意',v:'C1'}]},
+    {t:'你能够严格自律完成目标？',o:[{l:'非常同意',v:'C5'},{l:'比较同意',v:'C4'},{l:'一般',v:'C3'},{l:'不太同意',v:'C2'},{l:'不同意',v:'C1'}]},
+    {t:'你总是提前计划而非临时决定？',o:[{l:'非常同意',v:'C5'},{l:'比较同意',v:'C4'},{l:'一般',v:'C3'},{l:'不太同意',v:'C2'},{l:'不同意',v:'C1'}]},
+    {t:'你在人群中感到自在和活跃？',o:[{l:'非常同意',v:'E5'},{l:'比较同意',v:'E4'},{l:'一般',v:'E3'},{l:'不太同意',v:'E2'},{l:'不同意',v:'E1'}]},
+    {t:'你喜欢成为聚光灯下的焦点？',o:[{l:'非常同意',v:'E5'},{l:'比较同意',v:'E4'},{l:'一般',v:'E3'},{l:'不太同意',v:'E2'},{l:'不同意',v:'E1'}]},
+    {t:'你很容易跟陌生人打成一片？',o:[{l:'非常同意',v:'E5'},{l:'比较同意',v:'E4'},{l:'一般',v:'E3'},{l:'不太同意',v:'E2'},{l:'不同意',v:'E1'}]},
+    {t:'你很容易同情和理解别人？',o:[{l:'非常同意',v:'A5'},{l:'比较同意',v:'A4'},{l:'一般',v:'A3'},{l:'不太同意',v:'A2'},{l:'不同意',v:'A1'}]},
+    {t:'你愿意信任他人并给予帮助？',o:[{l:'非常同意',v:'A5'},{l:'比较同意',v:'A4'},{l:'一般',v:'A3'},{l:'不太同意',v:'A2'},{l:'不同意',v:'A1'}]},
+    {t:'你在团队中倾向于配合而非竞争？',o:[{l:'非常同意',v:'A5'},{l:'比较同意',v:'A4'},{l:'一般',v:'A3'},{l:'不太同意',v:'A2'},{l:'不同意',v:'A1'}]},
+    {t:'你经常感到焦虑或紧张？',o:[{l:'非常同意',v:'N5'},{l:'比较同意',v:'N4'},{l:'一般',v:'N3'},{l:'不太同意',v:'N2'},{l:'不同意',v:'N1'}]},
+    {t:'遇到挫折你会很长时间沮丧？',o:[{l:'非常同意',v:'N5'},{l:'比较同意',v:'N4'},{l:'一般',v:'N3'},{l:'不太同意',v:'N2'},{l:'不同意',v:'N1'}]},
+    {t:'你的情绪容易受到外界影响？',o:[{l:'非常同意',v:'N5'},{l:'比较同意',v:'N4'},{l:'一般',v:'N3'},{l:'不太同意',v:'N2'},{l:'不同意',v:'N1'}]}
+  ],
+  calc(ans){const dims={O:0,C:0,E:0,A:0,N:0};ans.forEach(a=>{dims[a[0]]+=parseInt(a[1]);});const pcts=Object.entries(dims).map(([k,v])=>({key:k,pct:Math.round(v/15*100),raw:v}));return{dims,pcts};},
+  render(r){
+    const names={O:'开放性',C:'尽责性',E:'外向性',A:'宜人性',N:'神经质'};
+    const clrs={O:'#8b5cf6',C:'#10b981',E:'#f59e0b',A:'#ec4899',N:'#6366f1'};
+    const descs={O:{hi:'你拥有丰富的想象力和好奇心，喜欢探索新事物和抽象思维。',lo:'你更偏好熟悉的事物和实际的方法。'},C:{hi:'你做事有条理、自律、目标明确。',lo:'你更灵活随性，注重当下体验。'},E:{hi:'你精力充沛、善于社交，在人群中感到活力。',lo:'你更偏好安静独处和深度交流。'},A:{hi:'你善良、合作、富有同理心。',lo:'你更注重逻辑和效率，有独立判断。'},N:{hi:'你对情绪变化较为敏感，建议学习情绪管理技巧。',lo:'你情绪稳定，面对压力能保持冷静理性。'}};
+    let h=`<div class="result-card"><div class="result-title">大五人格</div><div class="result-subtitle">你的五大核心人格特质</div><div class="chart-wrap"><canvas id="big5-chart"></canvas></div>`;
+    r.pcts.forEach(p=>{h+=`<div class="trait-bar"><div class="trait-label">${names[p.key]}</div><div class="trait-track"><div class="trait-fill" style="width:${p.pct}%;background:${clrs[p.key]}"></div></div><div class="trait-value">${p.pct}%</div></div>`;});
+    h+=`<div class="desc-block"><h4>详细解读</h4>`;r.pcts.forEach(p=>{h+=`<p style="margin-bottom:6px"><strong>${names[p.key]}（${p.pct}%）：</strong>${p.pct>=60?descs[p.key].hi:descs[p.key].lo}</p>`;});
+    h+=`</div>`;
+    const interactions=[];
+    const o=r.dims.O>=10?'hi':'lo',c2=r.dims.C>=10?'hi':'lo',e=r.dims.E>=10?'hi':'lo',a=r.dims.A>=10?'hi':'lo',n=r.dims.N>=10?'hi':'lo';
+    if(o==='hi'&&c2==='lo')interactions.push('你富有创意但执行力可能不足。建议为你的好点子制定具体的行动计划，把想象力转化为实际成果。');
+    if(o==='hi'&&c2==='hi')interactions.push('你既有创造力又有执行力，这是非常稀缺的组合。你能把新奇的想法落地为实际的成果。');
+    if(e==='hi'&&a==='hi')interactions.push('你善于社交且富有同理心，是天生的团队润滑剂。你能在群体中创造和谐愉快的氛围。');
+    if(e==='lo'&&n==='hi')interactions.push('内向加上高神经质可能让你容易在独处时陷入焦虑循环。建议培养正念冥想习惯，并保持适度的社交活动。');
+    if(c2==='hi'&&n==='hi')interactions.push('你自律但容易焦虑，可能是完美主义倾向。建议学会区分"足够好"和"完美"，给自己更多宽容。');
+    if(a==='lo'&&e==='hi')interactions.push('你社交活跃但竞争性强，在团队中可能倾向于主导。注意在表达主见的同时也倾听他人的声音。');
+    if(interactions.length>0){h+=`<div class="desc-block"><h4>🔗 特质交互分析</h4>`;interactions.forEach(t=>{h+=`<p style="margin-bottom:6px">${t}</p>`;});h+=`</div>`;}
+    const lifeTips=[];
+    if(r.dims.N>=10)lifeTips.push('情绪管理：尝试"3-3-3法则"——焦虑时说出看到的3样东西、听到的3种声音、动一动身体的3个部位，帮助你回到当下。');
+    if(r.dims.O>=10)lifeTips.push('创意滋养：保持阅读、旅行和接触不同文化的习惯，这些是你创造力的燃料。');
+    if(r.dims.C<10)lifeTips.push('习惯培养：从一个小习惯开始（如每天10分钟整理），逐步建立自律的正向循环。');
+    if(r.dims.E<10)lifeTips.push('社交充电：设定每周一次有意义的社交活动目标，选择小型深度交流而非大型聚会。');
+    if(r.dims.A<10)lifeTips.push('共情练习：与人交流时试着先复述对方的观点，再表达自己的看法，这能有效增进理解。');
+    if(lifeTips.length>0){h+=`<div class="desc-block"><h4>💡 生活小贴士</h4>`;lifeTips.forEach(t=>{h+=`<p style="margin-bottom:6px">• ${t}</p>`;});h+=`</div>`;}
+    h+=`</div>`;return h;
+  },
+  afterRender(r){const names={O:'开放性',C:'尽责性',E:'外向性',A:'宜人性',N:'神经质'};new Chart(document.getElementById('big5-chart'),{type:'radar',data:{labels:r.pcts.map(p=>names[p.key]),datasets:[{label:'得分',data:r.pcts.map(p=>p.pct),backgroundColor:'rgba(245,158,11,.2)',borderColor:'#f59e0b',pointBackgroundColor:'#f59e0b',pointRadius:5,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:100,ticks:{stepSize:20,display:false},pointLabels:{font:{size:13,weight:'600'}}}},plugins:{legend:{display:false}}}});}
+},
+/* ==================== CAREER ==================== */
+{
+  id:'career',name:'霍兰德职业测试',desc:'发现最适合你的职业方向和工作环境',icon:'💼',color:'#10b981',category:'career',time:'4-6分钟',mode:'choice',
+  questions:[
+    {t:'你喜欢动手操作或修理东西？',o:[{l:'非常喜欢',v:'R3'},{l:'还好',v:'R2'},{l:'不太喜欢',v:'R1'}]},
+    {t:'你喜欢户外工作或体育运动？',o:[{l:'非常喜欢',v:'R3'},{l:'还好',v:'R2'},{l:'不太喜欢',v:'R1'}]},
+    {t:'你喜欢探索问题背后的原理？',o:[{l:'非常喜欢',v:'I3'},{l:'还好',v:'I2'},{l:'不太喜欢',v:'I1'}]},
+    {t:'你喜欢做实验或研究数据？',o:[{l:'非常喜欢',v:'I3'},{l:'还好',v:'I2'},{l:'不太喜欢',v:'I1'}]},
+    {t:'你喜欢绘画、音乐或写作？',o:[{l:'非常喜欢',v:'A3'},{l:'还好',v:'A2'},{l:'不太喜欢',v:'A1'}]},
+    {t:'你喜欢发挥想象力创造新东西？',o:[{l:'非常喜欢',v:'A3'},{l:'还好',v:'A2'},{l:'不太喜欢',v:'A1'}]},
+    {t:'你喜欢帮助和关心别人？',o:[{l:'非常喜欢',v:'S3'},{l:'还好',v:'S2'},{l:'不太喜欢',v:'S1'}]},
+    {t:'你喜欢教导或培训他人？',o:[{l:'非常喜欢',v:'S3'},{l:'还好',v:'S2'},{l:'不太喜欢',v:'S1'}]},
+    {t:'你喜欢说服和影响别人？',o:[{l:'非常喜欢',v:'En3'},{l:'还好',v:'En2'},{l:'不太喜欢',v:'En1'}]},
+    {t:'你喜欢领导团队或做决策？',o:[{l:'非常喜欢',v:'En3'},{l:'还好',v:'En2'},{l:'不太喜欢',v:'En1'}]},
+    {t:'你喜欢整理文件和管理数据？',o:[{l:'非常喜欢',v:'Co3'},{l:'还好',v:'Co2'},{l:'不太喜欢',v:'Co1'}]},
+    {t:'你喜欢按照规则和流程办事？',o:[{l:'非常喜欢',v:'Co3'},{l:'还好',v:'Co2'},{l:'不太喜欢',v:'Co1'}]},
+    {t:'你更享受实际操作还是理论思考？',o:[{l:'实际操作',v:'R2'},{l:'理论思考',v:'I2'},{l:'都喜欢',v:'R1'}]},
+    {t:'你更喜欢独立工作还是与人合作？',o:[{l:'独立工作',v:'I2'},{l:'与人合作',v:'S2'},{l:'看情况',v:'A1'}]},
+    {t:'你更看重工作的创造性还是稳定性？',o:[{l:'创造性',v:'A2'},{l:'稳定性',v:'Co2'},{l:'兼顾',v:'En1'}]},
+    {t:'你更擅长分析数据还是理解人心？',o:[{l:'分析数据',v:'I2'},{l:'理解人心',v:'S2'},{l:'差不多',v:'En1'}]},
+    {t:'你梦想中的工作更偏向？',o:[{l:'技术研发',v:'R2'},{l:'管理领导',v:'En2'},{l:'创意设计',v:'A2'},{l:'服务助人',v:'S2'}]},
+    {t:'周末你更想？',o:[{l:'做手工或运动',v:'R2'},{l:'读书或研究',v:'I2'},{l:'画画或听音乐',v:'A2'},{l:'和朋友聚会',v:'S2'}]}
+  ],
+  calc(ans){const dims={R:0,I:0,A:0,S:0,En:0,Co:0};ans.forEach(a=>{const m=a.match(/^([A-Za-z]+)(\d)$/);if(m)dims[m[1]]+=parseInt(m[2]);});const entries=Object.entries(dims).sort((a,b)=>b[1]-a[1]);return{dims,entries,top3:entries.slice(0,3).map(e=>e[0])};},
+  render(r){
+    const names={R:'实际型',I:'研究型',A:'艺术型',S:'社会型',En:'企业型',Co:'常规型'};
+    const clrs={R:'#ef4444',I:'#6366f1',A:'#a855f7',S:'#10b981',En:'#f59e0b',Co:'#64748b'};
+    const jobs={R:'工程师、建筑师、机械师、运动员',I:'科学家、数据分析师、程序员、研究员',A:'设计师、画家、作家、音乐家',S:'教师、心理咨询师、社工、护士',En:'企业家、销售经理、律师、项目经理',Co:'会计、行政专员、审计师、银行职员'};
+    const descs={R:'你喜欢与具体事物打交道，擅长动手操作。',I:'你有强烈好奇心和求知欲，喜欢分析复杂问题。',A:'你富有创造力和想象力，追求自我表达。',S:'你善于与人交往，乐于助人。',En:'你有领导力和说服力，喜欢竞争和挑战。',Co:'你做事细致有条理，善于执行规则和流程。'};
+    const top=r.top3[0];const mx=Math.max(...r.entries.map(e=>e[1]))||1;
+    let h=`<div class="result-card"><div class="result-title">霍兰德职业类型</div><div class="result-subtitle">你的职业人格编码</div>
+    <div class="result-badge"><span style="background:${clrs[top]};font-size:1.2rem">${r.top3.map(k=>names[k][0]).join('')} 型</span></div>
+    <div class="chart-wrap"><canvas id="career-chart"></canvas></div>`;
+    r.entries.forEach(([k,v])=>{h+=`<div class="trait-bar"><div class="trait-label">${names[k]}</div><div class="trait-track"><div class="trait-fill" style="width:${Math.round(v/mx*100)}%;background:${clrs[k]}"></div></div><div class="trait-value">${v}分</div></div>`;});
+    h+=`<div class="desc-block"><h4>主要类型：${names[top]}</h4><p>${descs[top]}</p></div><div class="desc-block"><h4>推荐职业方向</h4><p>${jobs[top]}</p></div>`;
+    const envs={R:'你适合动手操作和实际解决问题的工作环境。理想中的工作场所让你能看到自己劳动的具体成果，户外或实验室环境比办公室更让你感到自在。',I:'你适合独立研究和深度思考的工作环境。安静的研究室、能让你自由探索的学术氛围最能激发你的潜力。你需要足够的时间和空间来钻研感兴趣的课题。',A:'你适合自由开放、鼓励创意表达的工作环境。死板的规则和重复的流程会压抑你的创造力，而灵活的工作时间和充满灵感的空间能让你大放异彩。',S:'你适合以人为本、充满互动的工作环境。你在帮助他人成长时最有成就感，教育机构、咨询中心和社区服务组织都是你能发光发热的地方。',En:'你适合充满挑战和竞争的工作环境。你天生具有领导力和影响力，在能做决策、能带团队的岗位上最能发挥优势。你追求成就感和社会认可。',Co:'你适合结构清晰、流程规范的工作环境。你在有明确规则和标准的组织中最能发挥效率，金融机构、政府部门和大型企业的行政岗位都很适合你。'};
+    h+=`<div class="desc-block"><h4>🏢 理想工作环境</h4><p>${envs[top]}</p></div>`;
+    const teamRoles={R:'在团队中你是可靠的执行者，善于将方案转化为实际成果。你不需要太多讨论，给你明确的目标和工具就能高效交付。',I:'在团队中你是核心的分析师和问题解决者。当团队面临复杂难题时，你总能通过深入研究找到关键线索。',A:'在团队中你是创意的源泉和灵感的催化剂。你擅长从不同角度看问题，提出别人想不到的创新方案。',S:'在团队中你是天然的协调者和支持者。你善于化解矛盾、提振士气，让每个成员都感到被尊重和支持。',En:'在团队中你是天生的领导者和推动者。你善于制定目标、分配资源、激励团队，确保项目顺利推进。',Co:'在团队中你是细致的组织者和流程管理者。你确保每个环节都按计划执行，数据准确、文件齐全、流程合规。'};
+    h+=`<div class="desc-block"><h4>👥 团队角色</h4><p>${teamRoles[top]}</p></div></div>`;return h;
+  },
+  afterRender(r){const names={R:'实际型',I:'研究型',A:'艺术型',S:'社会型',En:'企业型',Co:'常规型'};const clrs=['#ef4444','#6366f1','#a855f7','#10b981','#f59e0b','#64748b'];new Chart(document.getElementById('career-chart'),{type:'radar',data:{labels:r.entries.map(([k])=>names[k]),datasets:[{label:'得分',data:r.entries.map(([,v])=>v),backgroundColor:'rgba(16,185,129,.2)',borderColor:'#10b981',pointBackgroundColor:clrs,pointRadius:5,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,ticks:{display:false},pointLabels:{font:{size:13,weight:'600'}}}},plugins:{legend:{display:false}}}});}
+},
+/* ==================== EQ ==================== */
+{
+  id:'eq',name:'情商 EQ 测试',desc:'评估你的情绪智力水平和人际交往能力',icon:'🎭',color:'#8b5cf6',category:'mental',time:'4-6分钟',mode:'choice',
+  questions:[
+    {t:'你能准确辨识自己当下的情绪吗？',o:[{l:'总是能',v:'SA5'},{l:'经常能',v:'SA4'},{l:'有时候',v:'SA3'},{l:'很少',v:'SA2'}]},
+    {t:'你了解自己的情绪触发点吗？',o:[{l:'非常了解',v:'SA5'},{l:'比较了解',v:'SA4'},{l:'一般',v:'SA3'},{l:'不太了解',v:'SA2'}]},
+    {t:'你对自己的优缺点有清晰认知吗？',o:[{l:'非常清晰',v:'SA5'},{l:'比较清晰',v:'SA4'},{l:'一般',v:'SA3'},{l:'不太清晰',v:'SA2'}]},
+    {t:'生气时你能控制自己不说伤人的话吗？',o:[{l:'总是能',v:'SR5'},{l:'大部分时候',v:'SR4'},{l:'有时候',v:'SR3'},{l:'很难',v:'SR2'}]},
+    {t:'面对压力你能保持冷静吗？',o:[{l:'总是能',v:'SR5'},{l:'大部分时候',v:'SR4'},{l:'有时候',v:'SR3'},{l:'很难',v:'SR2'}]},
+    {t:'你能灵活应对突然的变化吗？',o:[{l:'非常灵活',v:'SR5'},{l:'比较灵活',v:'SR4'},{l:'一般',v:'SR3'},{l:'不太适应',v:'SR2'}]},
+    {t:'遇到困难时你能保持积极心态吗？',o:[{l:'总是能',v:'MO5'},{l:'大部分时候',v:'MO4'},{l:'有时候',v:'MO3'},{l:'很少',v:'MO2'}]},
+    {t:'你为实现目标愿意延迟满足吗？',o:[{l:'完全愿意',v:'MO5'},{l:'大部分时候',v:'MO4'},{l:'看情况',v:'MO3'},{l:'比较困难',v:'MO2'}]},
+    {t:'失败后你能很快振作起来吗？',o:[{l:'很快',v:'MO5'},{l:'比较快',v:'MO4'},{l:'需要一些时间',v:'MO3'},{l:'很久',v:'MO2'}]},
+    {t:'你能敏锐察觉他人的情绪变化吗？',o:[{l:'非常敏锐',v:'EM5'},{l:'比较敏锐',v:'EM4'},{l:'一般',v:'EM3'},{l:'不太注意',v:'EM2'}]},
+    {t:'别人难过时你能理解他们的感受吗？',o:[{l:'完全能',v:'EM5'},{l:'大部分时候',v:'EM4'},{l:'有时候',v:'EM3'},{l:'不太能',v:'EM2'}]},
+    {t:'你善于站在别人的角度看问题吗？',o:[{l:'非常善于',v:'EM5'},{l:'比较善于',v:'EM4'},{l:'一般',v:'EM3'},{l:'不太擅长',v:'EM2'}]},
+    {t:'你能有效地化解人际冲突吗？',o:[{l:'非常擅长',v:'SS5'},{l:'比较擅长',v:'SS4'},{l:'一般',v:'SS3'},{l:'不太擅长',v:'SS2'}]},
+    {t:'你能影响和激励身边的人吗？',o:[{l:'经常能',v:'SS5'},{l:'有时候',v:'SS4'},{l:'偶尔',v:'SS3'},{l:'很少',v:'SS2'}]},
+    {t:'你善于在团队中建立良好关系吗？',o:[{l:'非常善于',v:'SS5'},{l:'比较善于',v:'SS4'},{l:'一般',v:'SS3'},{l:'不太擅长',v:'SS2'}]}
+  ],
+  calc(ans){const dims={SA:0,SR:0,MO:0,EM:0,SS:0};ans.forEach(a=>{const m=a.match(/^([A-Z]+)(\d)$/);if(m)dims[m[1]]+=parseInt(m[2]);});const total=Object.values(dims).reduce((a,b)=>a+b,0);return{dims,eqScore:Math.round(total/75*100)};},
+  render(r){
+    const names={SA:'自我意识',SR:'自我管理',MO:'内在驱动',EM:'同理心',SS:'社交技巧'};
+    const clrs={SA:'#8b5cf6',SR:'#6366f1',MO:'#f59e0b',EM:'#ec4899',SS:'#10b981'};
+    let level,lc,ld;
+    if(r.eqScore>=85){level='优秀';lc='#10b981';ld='你的情商水平非常出色！你能够很好地理解和管理自己的情绪，同时敏锐地感知他人的感受。';}
+    else if(r.eqScore>=70){level='良好';lc='#6366f1';ld='你的情商水平良好，在大多数情境下能有效管理情绪和人际关系。';}
+    else if(r.eqScore>=55){level='中等';lc='#f59e0b';ld='你的情商处于中等水平，有些方面不错，有些方面还有提升空间。';}
+    else{level='待提升';lc='#ef4444';ld='你的情商还有提升空间。不必担心，情商是可以通过学习和练习来提高的。';}
+    let h=`<div class="result-card"><div class="result-title">情商 EQ</div><div class="result-subtitle">你的情商评分</div>
+    <div style="text-align:center;margin:16px 0"><div style="display:inline-block;width:110px;height:110px;border-radius:50%;background:conic-gradient(${lc} ${r.eqScore*3.6}deg,#e5e7eb ${r.eqScore*3.6}deg);position:relative"><div style="position:absolute;inset:11px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:1.6rem;font-weight:700;color:${lc}">${r.eqScore}</span><span style="font-size:.7rem;color:var(--sub)">/ 100</span></div></div>
+    <p style="margin-top:10px;font-weight:600;color:${lc}">${level}</p></div>
+    <div class="chart-wrap"><canvas id="eq-chart"></canvas></div>`;
+    Object.entries(r.dims).forEach(([k,v])=>{h+=`<div class="trait-bar"><div class="trait-label">${names[k]}</div><div class="trait-track"><div class="trait-fill" style="width:${Math.round(v/15*100)}%;background:${clrs[k]}"></div></div><div class="trait-value">${Math.round(v/15*100)}%</div></div>`;});
+    h+=`<div class="desc-block"><h4>综合解读</h4><p>${ld}</p></div>`;
+    const dimTips={SA:{hi:'你对自己的情绪有很好的觉察力，这是情商的基石。你能准确识别自己的感受并理解其原因。',lo:'提升自我意识的建议：每天抽3分钟做"情绪扫描"，问自己"此刻我感受到什么？这个感受从何而来？"坚持21天你会发现明显改善。'},SR:{hi:'你的情绪调节能力出色，能在压力下保持冷静并做出理性反应。这种能力在职场和人际关系中都是重要优势。',lo:'提升自我管理的建议：当情绪强烈时，先停顿6秒再行动（"6秒法则"）。这短短的暂停能激活理性脑，帮助你做出更好的选择。'},MO:{hi:'你有强大的内在驱动力，能够为了长远目标延迟当前的满足感。这种品质是成功者最重要的共同特征之一。',lo:'提升内在驱动力的建议：把大目标拆分成小里程碑，每完成一个就奖励自己。同时找到任务与个人价值观之间的连接，"为什么做"比"做什么"更重要。'},EM:{hi:'你有出色的同理心，能敏锐地感知他人的情绪变化并给予适当回应。你是朋友和同事信赖的倾听者。',lo:'提升同理心的建议：与人交谈时练习"主动倾听"——放下手机、保持眼神接触、用自己的话复述对方的感受。例如："听起来你觉得……这让你很……"'},SS:{hi:'你在人际交往中游刃有余，善于建立关系、化解冲突、影响他人。这种社交智慧让你在团队中备受欢迎。',lo:'提升社交技巧的建议：从"见面三件事"开始——微笑、叫对方名字、找一个真诚的赞美点。这些简单的行为能显著改善你的人际关系质量。'}};
+    h+=`<div class="desc-block"><h4>📊 各维度详析</h4>`;
+    Object.entries(r.dims).forEach(([k,v])=>{const pct=Math.round(v/15*100);h+=`<p style="margin-bottom:8px"><strong>${names[k]}（${pct}%）：</strong>${pct>=60?dimTips[k].hi:dimTips[k].lo}</p>`;});
+    h+=`</div>`;
+    h+=`<div class="desc-block"><h4>🎯 日常练习清单</h4><p>以下练习每天只需10分钟，坚持一个月就能看到明显变化：</p><p>• <strong>晨间情绪日记：</strong>每天早上写下当前心情和可能的原因，培养自我觉察</p><p>• <strong>感恩三件事：</strong>每晚睡前回忆今天三件感恩的事，提升积极情绪</p><p>• <strong>一次深度对话：</strong>每天至少和一个人进行超过5分钟的真诚交流</p><p>• <strong>情绪暂停练习：</strong>在情绪反应前先深呼吸3次，给理性留出空间</p></div></div>`;return h;
+  },
+  afterRender(r){const names={SA:'自我意识',SR:'自我管理',MO:'内在驱动',EM:'同理心',SS:'社交技巧'};new Chart(document.getElementById('eq-chart'),{type:'radar',data:{labels:Object.keys(r.dims).map(k=>names[k]),datasets:[{label:'得分',data:Object.entries(r.dims).map(([,v])=>Math.round(v/15*100)),backgroundColor:'rgba(139,92,246,.2)',borderColor:'#8b5cf6',pointBackgroundColor:'#8b5cf6',pointRadius:5,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:100,ticks:{stepSize:20,display:false},pointLabels:{font:{size:13,weight:'600'}}}},plugins:{legend:{display:false}}}});}
+},
+/* ==================== LOVE LANGUAGE ==================== */
+{
+  id:'love',name:'爱情语言测试',desc:'发现你表达和接收爱的独特方式',icon:'❤️',color:'#ef4444',category:'emotion',time:'3-5分钟',mode:'choice',
+  questions:[
+    {t:'你更希望伴侣？',o:[{l:'经常对你说"我爱你"',v:'words'},{l:'紧紧拥抱你',v:'touch'},{l:'送你一份用心的礼物',v:'gifts'},{l:'帮你分担家务',v:'service'}]},
+    {t:'什么让你觉得最被爱？',o:[{l:'收到真诚的赞美和鼓励',v:'words'},{l:'一起共度美好时光',v:'time'},{l:'牵手、拥抱等身体接触',v:'touch'},{l:'对方为你做了贴心的事',v:'service'}]},
+    {t:'你最受伤的情况是？',o:[{l:'伴侣说了伤人的话',v:'words'},{l:'伴侣总是很忙没时间陪你',v:'time'},{l:'重要日子伴侣忘记了',v:'gifts'},{l:'明明能帮忙却袖手旁观',v:'service'}]},
+    {t:'约会时你最看重？',o:[{l:'不被打扰的专注陪伴',v:'time'},{l:'手牵手散步的亲密感',v:'touch'},{l:'对方精心准备的惊喜',v:'gifts'},{l:'对方贴心安排一切',v:'service'}]},
+    {t:'远距离恋爱时你最需要？',o:[{l:'每天的甜蜜消息和通话',v:'words'},{l:'视频通话看到对方',v:'time'},{l:'收到对方寄来的礼物',v:'gifts'},{l:'知道对方在为未来努力',v:'service'}]},
+    {t:'生日时你最希望？',o:[{l:'收到一封手写情书',v:'words'},{l:'两人单独庆祝的时光',v:'time'},{l:'一个心仪已久的礼物',v:'gifts'},{l:'伴侣主动操办所有事',v:'service'}]},
+    {t:'日常生活中最让你感动的是？',o:[{l:'伴侣由衷地夸赞你',v:'words'},{l:'对方放下手机专心陪你',v:'time'},{l:'不经意间牵起你的手',v:'touch'},{l:'回家发现对方做好了饭',v:'service'}]},
+    {t:'吵架和好后你最需要？',o:[{l:'听到"对不起我很爱你"',v:'words'},{l:'安安静静地待在一起',v:'time'},{l:'一个温暖的拥抱',v:'touch'},{l:'对方用行动证明改变',v:'service'}]},
+    {t:'你更容易被什么打动？',o:[{l:'一段深情的表白',v:'words'},{l:'不远千里来看你',v:'time'},{l:'独一无二的定制礼物',v:'gifts'},{l:'在你生病时悉心照顾',v:'service'}]},
+    {t:'你觉得最浪漫的事是？',o:[{l:'在耳边轻声说情话',v:'words'},{l:'一整天只属于两个人',v:'time'},{l:'依偎在沙发上看电影',v:'touch'},{l:'一个精心策划的惊喜',v:'gifts'}]},
+    {t:'疲惫的一天后你最想？',o:[{l:'听到"你辛苦了你很棒"',v:'words'},{l:'和伴侣安静地待在一起',v:'time'},{l:'被伴侣抱在怀里',v:'touch'},{l:'发现伴侣帮你准备好了一切',v:'service'}]},
+    {t:'什么最能让你确认这段关系？',o:[{l:'对方经常表达爱意',v:'words'},{l:'对方愿意花时间在你身上',v:'time'},{l:'收到有纪念意义的礼物',v:'gifts'},{l:'对方为你付出实际行动',v:'service'}]}
+  ],
+  calc(ans){const c={words:0,time:0,touch:0,gifts:0,service:0};ans.forEach(a=>c[a]++);const entries=Object.entries(c).sort((a,b)=>b[1]-a[1]);return{scores:c,entries,primary:entries[0][0]};},
+  render(r){
+    const names={words:'肯定的言语',time:'高质量时间',touch:'身体接触',gifts:'接收礼物',service:'服务行动'};
+    const clrs={words:'#ef4444',time:'#6366f1',touch:'#ec4899',gifts:'#f59e0b',service:'#10b981'};
+    const descs={words:'你的爱情语言是"肯定的言语"。真诚的赞美、鼓励的话语和表达爱意对你意义重大。一句"我爱你"、"你做得很棒"能让你幸福感满满。相反，尖锐的批评和沉默的冷暴力对你的杀伤力也最大。',time:'你的爱情语言是"高质量时间"。对你来说，最重要的是伴侣全身心地陪伴在你身边——放下手机、关掉电视、眼神专注在你身上。在一起做什么不重要，重要的是那种不被打扰的共处感。',touch:'你的爱情语言是"身体接触"。亲密的身体接触——拥抱、牵手、依偎、轻拍肩膀——让你感到安全、被爱和有归属感。缺乏肢体接触会让你在感情中感到孤独和疏离。',gifts:'你的爱情语言是"接收礼物"。你看重的不是礼物的价格，而是对方花心思挑选的那份心意。一份用心的礼物证明对方在想着你、了解你、为你付出了时间和精力。',service:'你的爱情语言是"服务行动"。当伴侣主动帮你分担责任、照顾你的生活时，你感受到最真实的爱。对你来说，行动远比言语更有说服力——"做了什么"比"说了什么"重要得多。'};
+    const total=r.entries.reduce((a,[,v])=>a+v,0)||1;
+    let h=`<div class="result-card"><div class="result-title">爱情语言</div><div class="result-subtitle">你的主要爱情语言是</div>
+    <div class="result-badge"><span style="background:${clrs[r.primary]}">${names[r.primary]}</span></div>
+    <div class="chart-wrap"><canvas id="love-chart"></canvas></div>`;
+    r.entries.forEach(([k,v])=>{h+=`<div class="trait-bar"><div class="trait-label" style="min-width:80px">${names[k]}</div><div class="trait-track"><div class="trait-fill" style="width:${Math.round(v/total*100)}%;background:${clrs[k]}"></div></div><div class="trait-value">${Math.round(v/total*100)}%</div></div>`;});
+    h+=`<div class="desc-block"><h4>${names[r.primary]}</h4><p>${descs[r.primary]}</p></div>`;
+    const comTips={words:'<strong>如何表达需求：</strong>告诉伴侣你需要经常听到鼓励和肯定的话。给对方具体的例子：比如"当你说我做的菜好吃时我真的很开心"。也学着用言语表达你对对方的欣赏。<br><strong>日常练习：</strong>每天至少给伴侣一句真诚的赞美或感谢。',time:'<strong>如何表达需求：</strong>和伴侣约定固定的"专属时间"，无手机、无干扰。可以是每天30分钟的散步，或每周一次的约会夜。重要的是质量而非数量。<br><strong>日常练习：</strong>晚饭时放下手机，与伴侣进行一次10分钟以上的深度对话。',touch:'<strong>如何表达需求：</strong>坦诚地告诉伴侣身体接触对你很重要。你可以主动发起——牵手、拥抱、在沙发上依偎。不要等对方猜到你的需求。<br><strong>日常练习：</strong>每天至少一次持续6秒以上的拥抱（研究表明6秒拥抱能触发催产素分泌）。',gifts:'<strong>如何表达需求：</strong>与其等待伴侣猜中你的心意，不如分享你喜欢的东西——可以是一个心愿清单或随口提到的物品。也记得在重要日子给对方回馈。<br><strong>日常练习：</strong>注意伴侣日常提到的需求和喜好，用小惊喜表达你在倾听。',service:'<strong>如何表达需求：</strong>具体告诉伴侣哪些事情你很希望得到帮助，不要期待对方自动知道。同时也用行动表达你对对方的爱。<br><strong>日常练习：</strong>每天主动为伴侣做一件小事——泡杯茶、整理桌面、准备早餐。'};
+    h+=`<div class="desc-block"><h4>💬 沟通指南</h4><p>${comTips[r.primary]}</p></div>`;
+    const secondary=r.entries.length>1?r.entries[1][0]:r.primary;
+    if(secondary!==r.primary){h+=`<div class="desc-block"><h4>📌 次要语言：${names[secondary]}</h4><p>除了主要的${names[r.primary]}，${names[secondary]}也是你感受爱的重要途径。在主要需求被满足的基础上，关注这个次要语言能让你的感情生活更加圆满。</p></div>`;}
+    h+=`</div>`;return h;
+  },
+  afterRender(r){const names={words:'肯定的言语',time:'高质量时间',touch:'身体接触',gifts:'接收礼物',service:'服务行动'};const clrs=['#ef4444','#6366f1','#ec4899','#f59e0b','#10b981'];new Chart(document.getElementById('love-chart'),{type:'doughnut',data:{labels:r.entries.map(([k])=>names[k]),datasets:[{data:r.entries.map(([,v])=>v),backgroundColor:clrs,borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{padding:14,font:{size:11}}}}}});}
+},
+/* ==================== ENNEAGRAM ==================== */
+{
+  id:'enneagram',name:'九型人格测试',desc:'2000年历史的古老智慧，发现你的核心动机与行为模式',icon:'🔮',color:'#7c3aed',category:'personality',time:'4-6分钟',mode:'choice',
+  questions:[
+    {t:'周末有一天空闲，你最想怎么度过？',o:[{l:'整理房间、制定计划，让一切井然有序',v:'T1'},{l:'约朋友去一个没去过的新地方探索',v:'T7'},{l:'独自去咖啡馆，享受属于自己的氛围',v:'T4'}]},
+    {t:'朋友遇到困难向你倾诉时，你的第一反应是？',o:[{l:'立刻想办法帮对方解决问题',v:'T2'},{l:'帮对方冷静分析，给出理性思考框架',v:'T5'},{l:'鼓励对方振作，直接面对问题不要逃避',v:'T8'}]},
+    {t:'在团队项目中，你通常扮演什么角色？',o:[{l:'推动进度的人，确保高效完成目标',v:'T3'},{l:'风险提示者，提前考虑可能出错的地方',v:'T6'},{l:'协调者，让大家和和气气地合作',v:'T9'}]},
+    {t:'你最在意别人怎么评价你？',o:[{l:'"你真是个靠谱的人，做事认真负责"',v:'T1'},{l:'"你真的很善良，总是关心别人"',v:'T2'},{l:'"你好厉害，什么都做得这么出色"',v:'T3'}]},
+    {t:'面对不确定的未来，你通常会？',o:[{l:'感到一种忧伤和期待交织的复杂情绪',v:'T4'},{l:'大量搜集信息和知识，做好充分准备',v:'T5'},{l:'反复权衡利弊，想好退路和应急方案',v:'T6'}]},
+    {t:'遇到不公平的事情时，你会？',o:[{l:'先转移注意力，不让坏情绪影响好心情',v:'T7'},{l:'直接站出来表达不满，替弱者出头',v:'T8'},{l:'觉得算了，不想因为这种事起冲突',v:'T9'}]},
+    {t:'你的房间/工作台通常是什么状态？',o:[{l:'整洁有序，每样东西都有固定的位置',v:'T1'},{l:'堆满了书籍资料或感兴趣的物品',v:'T5'},{l:'看起来有点乱但自己觉得挺舒服',v:'T9'}]},
+    {t:'参加朋友聚会时，你通常会？',o:[{l:'主动照顾每个人，确保大家都开心',v:'T2'},{l:'跟信任的朋友待在一起，观察气氛',v:'T6'},{l:'活跃气氛，提议各种好玩的活动',v:'T7'}]},
+    {t:'工作中遇到竞争对手时，你的心态是？',o:[{l:'被激发斗志，我一定要做到最好',v:'T3'},{l:'觉得比较没意义，每个人都是独特的',v:'T4'},{l:'正面迎战，我不怕任何挑战',v:'T8'}]},
+    {t:'看到社会上的不良现象时，你会？',o:[{l:'觉得社会应该遵循规则和道德标准',v:'T1'},{l:'感到愤怒，想要用行动改变现状',v:'T8'},{l:'担心这种现象会影响到自己和家人',v:'T6'}]},
+    {t:'你最不能忍受的状态是？',o:[{l:'觉得自己不被需要，没人需要我的帮助',v:'T2'},{l:'无聊、没有新鲜事发生的日子',v:'T7'},{l:'努力了却得不到认可和成就感',v:'T3'}]},
+    {t:'一个人独处时，你通常会？',o:[{l:'沉浸在音乐、艺术或自己的内心世界中',v:'T4'},{l:'放空自己，看看剧听听歌，很放松',v:'T9'},{l:'阅读学习或研究自己感兴趣的课题',v:'T5'}]},
+    {t:'你认为成功意味着什么？',o:[{l:'在社会上取得可见的成就和认可',v:'T3'},{l:'拥有独立自主的力量，不受他人控制',v:'T8'},{l:'做正确的事，成为一个有原则的人',v:'T1'}]},
+    {t:'深夜独处时，你脑海中最常出现的是？',o:[{l:'对未来的各种担忧和"如果…怎么办"',v:'T6'},{l:'一些伤感的回忆或对自我的深层反思',v:'T4'},{l:'想到某个朋友最近不太好，想关心一下',v:'T2'}]},
+    {t:'别人送你一本书，你最希望是？',o:[{l:'一本治愈温暖的小说，读完心情平静',v:'T9'},{l:'一本深度专业的作品，能学到很多新知',v:'T5'},{l:'一本旅行冒险故事，激发对世界的好奇',v:'T7'}]},
+    {t:'在家庭关系中，你通常是？',o:[{l:'最操心的那个人，总惦记着家人的需求',v:'T2'},{l:'不太爱管事，希望家人都和和气气的',v:'T9'},{l:'拿主意的人，重大决策通常由我来做',v:'T8'}]},
+    {t:'你最害怕的事情是？',o:[{l:'失去安全感和依靠，独自面对危险',v:'T6'},{l:'被人看作失败者，一事无成',v:'T3'},{l:'没有独特的个人身份，跟所有人一样平庸',v:'T4'}]},
+    {t:'如果可以获得一种超能力，你会选？',o:[{l:'全知——能理解所有事物的运作原理',v:'T5'},{l:'时间倒流——修正所有的错误和遗憾',v:'T1'},{l:'瞬间移动——随时去世界任何地方探险',v:'T7'}]}
+  ],
+  calc(ans){const scores={T1:0,T2:0,T3:0,T4:0,T5:0,T6:0,T7:0,T8:0,T9:0};ans.forEach(a=>{if(scores[a]!==undefined)scores[a]++;});const entries=Object.entries(scores).sort((a,b)=>b[1]-a[1]);return{scores,entries,primary:entries[0][0]};},
+  render(r){
+    const names={T1:'完美主义者',T2:'助人者',T3:'成就者',T4:'个人主义者',T5:'探索者',T6:'忠诚者',T7:'享乐主义者',T8:'挑战者',T9:'和平缔造者'};
+    const nums={T1:'1号',T2:'2号',T3:'3号',T4:'4号',T5:'5号',T6:'6号',T7:'7号',T8:'8号',T9:'9号'};
+    const clrs={T1:'#3b82f6',T2:'#ec4899',T3:'#f59e0b',T4:'#8b5cf6',T5:'#06b6d4',T6:'#64748b',T7:'#f97316',T8:'#ef4444',T9:'#10b981'};
+    const descs={T1:'你追求完美与正确，有强烈的是非观和责任感。你自律、有原则、注重细节，总是努力把事情做到最好。你的内心有一个"批评家"，时刻督促自己改进。成长方向：学会接纳不完美，对自己更宽容一些。',T2:'你善良温暖、乐于助人，总是关注身边人的需求。你通过帮助他人来感受自己的价值，有时甚至会忽略自己的需求。成长方向：学会关爱自己，表达自己的真实需求。',T3:'你目标明确、行动力强、渴望成功和认可。你善于展现自己最好的一面，高效务实。成长方向：放慢脚步，探索内心真正的渴望，不仅追求外在成就。',T4:'你内心丰富、感受力强、追求独特和真实。你有独到的审美品味和创造力，但有时会沉溺于忧伤的自我反思。成长方向：在追求独特的同时也欣赏平凡的美好。',T5:'你好奇心强、善于思考、追求知识和理解。你喜欢独处、深入研究、保持客观理性。成长方向：在思考之外也付诸行动，与他人分享你的智慧和感受。',T6:'你忠诚可靠、责任心强、善于预见风险。你重视安全感和信任关系，遇事做充分准备。成长方向：相信自己的能力和判断，减少过度的担忧。',T7:'你乐观开朗、充满好奇心、喜欢探索各种可能性。你害怕无聊和束缚，追求新鲜刺激的体验。成长方向：学会在当下停留，面对而不是逃避负面情绪。',T8:'你自信果断、有领导力、敢于直面挑战。你重视公正和力量，保护你在意的人和事。成长方向：在力量之外展现柔软一面，学会适当示弱。',T9:'你平和包容、善于调和、喜欢维持和谐。你能理解不同观点，但有时会回避冲突、压抑需求。成长方向：找到自己真正的声音，勇敢表达自己的立场。'};
+    const p=r.primary;
+    let h=`<div class="result-card"><div class="result-title">九型人格</div><div class="result-subtitle">你的核心人格类型是</div>
+    <div class="result-badge"><span style="background:${clrs[p]};font-size:1.1rem">${nums[p]} ${names[p]}</span></div>
+    <div class="chart-wrap"><canvas id="enne-chart"></canvas></div>`;
+    r.entries.forEach(([k,v])=>{h+=`<div class="trait-bar"><div class="trait-label" style="min-width:72px">${nums[k]}${names[k]}</div><div class="trait-track"><div class="trait-fill" style="width:${Math.round(v/6*100)}%;background:${clrs[k]}"></div></div><div class="trait-value">${v}分</div></div>`;});
+    h+=`<div class="desc-block"><h4>${nums[p]} ${names[p]}</h4><p>${descs[p]}</p></div>`;
+    const pNum=parseInt(p.slice(1));const wing1='T'+(pNum===1?9:pNum-1),wing2='T'+(pNum===9?1:pNum+1);
+    const wing=(r.scores[wing1]||0)>=(r.scores[wing2]||0)?wing1:wing2;const wingNum=parseInt(wing.slice(1));
+    h+=`<div class="desc-block"><h4>🦋 侧翼类型：${pNum}w${wingNum}</h4><p>你的主要类型${pNum}号受到${wingNum}号侧翼的影响。这意味着你在保持${names[p]}核心特质的同时，也兼具${names[wing]}的一些特点，使你的性格更加丰富和立体。</p></div>`;
+    const centers={body:[8,9,1],heart:[2,3,4],head:[5,6,7]};const cNames={body:'身体中心（行动型）',heart:'心灵中心（情感型）',head:'思维中心（思考型）'};
+    const cDescs={body:'你以直觉和本能做出反应，行动力强。你可能需要注意管理愤怒情绪，学会在行动前稍作停顿。',heart:'你以情感和关系为导向，重视他人的看法和认可。你可能需要保持真实的自我，而非扮演别人期望的角色。',head:'你以思考和分析为主导，善于规划和预见。你可能需要减少过度思虑，相信自己已经准备好了。'};
+    let myC='';for(const[c,ts]of Object.entries(centers)){if(ts.includes(pNum)){myC=c;break;}}
+    h+=`<div class="desc-block"><h4>⚡ 能量中心：${cNames[myC]}</h4><p>${cDescs[myC]}</p></div></div>`;return h;
+  },
+  afterRender(r){
+    const names={T1:'1完美',T2:'2助人',T3:'3成就',T4:'4自我',T5:'5探索',T6:'6忠诚',T7:'7活跃',T8:'8挑战',T9:'9和平'};
+    const clrs=['#3b82f6','#ec4899','#f59e0b','#8b5cf6','#06b6d4','#64748b','#f97316','#ef4444','#10b981'];
+    new Chart(document.getElementById('enne-chart'),{type:'radar',data:{labels:r.entries.map(([k])=>names[k]),datasets:[{label:'得分',data:r.entries.map(([,v])=>v),backgroundColor:'rgba(124,58,237,.2)',borderColor:'#7c3aed',pointBackgroundColor:clrs,pointRadius:5,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:Math.max(...r.entries.map(([,v])=>v))+1,ticks:{display:false},pointLabels:{font:{size:10,weight:'600'}}}},plugins:{legend:{display:false}}}});
+  }
+},
+/* ==================== BOUNDARY ==================== */
+{
+  id:'boundary',name:'人际边界感测试',desc:'测测你在人际关系中的边界意识和沟通模式',icon:'🛡️',color:'#0ea5e9',category:'emotion',time:'3-5分钟',mode:'choice',
+  questions:[
+    {t:'朋友突然向你借一笔不小的钱，你会？',o:[{l:'根据实际情况和对方具体情况决定',v:'healthy'},{l:'虽然为难但还是借了，怕拒绝伤感情',v:'porous'},{l:'原则上不借钱给任何人，直接拒绝',v:'rigid'}]},
+    {t:'同事在工作群里公开批评你的方案，你会？',o:[{l:'私下找同事沟通，表达我的看法和感受',v:'healthy'},{l:'虽然很不舒服但忍了，也许我确实不好',v:'porous'},{l:'在群里立刻回应，不允许被这样对待',v:'rigid'}]},
+    {t:'亲戚总是过问你的感情生活，你会？',o:[{l:'微笑应对，适当分享但不详谈私密细节',v:'healthy'},{l:'虽然不愿意但还是如实回答了',v:'porous'},{l:'明确表示这是我的隐私，请不要再问',v:'rigid'}]},
+    {t:'伴侣想翻看你的手机，你的反应是？',o:[{l:'可以看，但会跟对方聊聊信任的话题',v:'healthy'},{l:'虽然不舒服但还是给了，怕对方多想',v:'porous'},{l:'坚决不给，这是我的隐私权',v:'rigid'}]},
+    {t:'朋友经常半夜给你发消息倾诉烦恼，你会？',o:[{l:'偶尔回应，也会告诉对方我的作息时间',v:'healthy'},{l:'每次都陪聊到很晚，怕不回复对方失望',v:'porous'},{l:'直接设置免打扰，第二天再说',v:'rigid'}]},
+    {t:'有人在聚会上讲了冒犯你的笑话，你会？',o:[{l:'找合适时机跟对方说这个笑话让我不舒服',v:'healthy'},{l:'跟着笑了，虽然内心很不舒服',v:'porous'},{l:'当场严肃表示不满，让对方道歉',v:'rigid'}]},
+    {t:'同事经常把他的工作推给你做，你会？',o:[{l:'明确告诉对方哪些我可以帮，哪些需要自己做',v:'healthy'},{l:'虽然很累但还是接了，怕影响关系',v:'porous'},{l:'直接拒绝，这不是我的职责',v:'rigid'}]},
+    {t:'家人对你的人生选择指手画脚，你会？',o:[{l:'感谢他们的关心，但坚持自己的决定',v:'healthy'},{l:'虽然不认同但还是照做了，不想让家人失望',v:'porous'},{l:'告诉他们不要管我的事，我自己决定',v:'rigid'}]},
+    {t:'新认识的人很快就对你掏心掏肺，你的感受是？',o:[{l:'感谢对方的信任，但会保持适当的节奏',v:'healthy'},{l:'觉得受到信赖很开心，也立刻分享自己的私事',v:'porous'},{l:'感到不适和警惕，觉得这不太正常',v:'rigid'}]},
+    {t:'你正在休息，老板要求你加班处理非紧急事务，你会？',o:[{l:'问清楚优先级，如果不紧急就协商明天处理',v:'healthy'},{l:'虽然不情愿但还是答应了',v:'porous'},{l:'休息时间是我的，非紧急事务一律明天',v:'rigid'}]},
+    {t:'朋友做了让你很受伤的事，你会？',o:[{l:'找机会跟朋友谈，表达我的感受',v:'healthy'},{l:'算了，大家都不容易，原谅就好',v:'porous'},{l:'直接疏远这个朋友，不值得继续交往',v:'rigid'}]},
+    {t:'聚会上有人一直劝你喝酒/吃你不想吃的东西，你会？',o:[{l:'微笑拒绝，不需要为此感到抱歉',v:'healthy'},{l:'推辞几次后还是勉强接受了',v:'porous'},{l:'态度坚决地拒绝，不管对方怎么想',v:'rigid'}]},
+    {t:'你发现自己在一段友谊中总是付出更多，你会？',o:[{l:'跟对方聊聊我的感受，看能否调整',v:'healthy'},{l:'继续付出，也许对方有自己的难处',v:'porous'},{l:'立刻减少投入，甚至考虑断交',v:'rigid'}]},
+    {t:'有人请你帮一个你不擅长的忙，你会？',o:[{l:'诚实告诉对方我不太擅长，建议其他人选',v:'healthy'},{l:'硬着头皮答应了，不好意思说不行',v:'porous'},{l:'直接拒绝，不擅长的事情不做',v:'rigid'}]},
+    {t:'你刚到手的新书，朋友想借走看，你会？',o:[{l:'等我看完了借给你，或者我们一起看',v:'healthy'},{l:'虽然自己还没看，但还是借了',v:'porous'},{l:'我的东西一般不外借',v:'rigid'}]}
+  ],
+  calc(ans){const scores={healthy:0,porous:0,rigid:0};ans.forEach(a=>{if(scores[a]!==undefined)scores[a]++;});const entries=Object.entries(scores).sort((a,b)=>b[1]-a[1]);return{scores,entries,primary:entries[0][0]};},
+  render(r){
+    const names={healthy:'健康边界型',porous:'过度开放型（模糊边界）',rigid:'过度封闭型（刚性边界）'};
+    const shorts={healthy:'健康型',porous:'模糊型',rigid:'刚性型'};
+    const clrs={healthy:'#10b981',porous:'#f59e0b',rigid:'#6366f1'};
+    const descs={healthy:'你拥有健康的人际边界意识，能够在关爱他人和保护自己之间取得良好平衡。你懂得尊重自己和他人的感受，能够坚定而温和地表达自己的需求和底线。这种能力让你的人际关系既亲密又舒适。继续保持这种灵活而有原则的边界意识，它是你人际关系质量的基石。',porous:'你的人际边界偏向模糊和开放。你善良、体贴、害怕冲突，常常为了维护关系而牺牲自己的需求。你可能会过度承担他人的情绪和问题，导致自己疲惫不堪。这并非你的缺点，而是你太在意别人的感受。学会说"不"不代表你不善良，而是在保护你帮助他人的能力。',rigid:'你的人际边界偏向封闭和刚性。你高度重视个人空间和独立性，有清晰的原则和底线。这保护了你不被侵犯，但有时也可能让人觉得难以亲近。适当的开放不等于失去边界，在安全的关系中展示脆弱，反而能加深彼此的信任和连接。'};
+    const total=r.entries.reduce((a,[,v])=>a+v,0)||1;const p=r.primary;
+    let h=`<div class="result-card"><div class="result-title">人际边界感</div><div class="result-subtitle">你的边界类型是</div>
+    <div class="result-badge"><span style="background:${clrs[p]}">${shorts[p]}</span></div>
+    <div class="chart-wrap"><canvas id="bd-chart"></canvas></div>`;
+    r.entries.forEach(([k,v])=>{h+=`<div class="trait-bar"><div class="trait-label" style="min-width:90px">${names[k]}</div><div class="trait-track"><div class="trait-fill" style="width:${Math.round(v/total*100)}%;background:${clrs[k]}"></div></div><div class="trait-value">${Math.round(v/total*100)}%</div></div>`;});
+    h+=`<div class="desc-block"><h4>${names[p]}</h4><p>${descs[p]}</p></div>`;
+    const tips={healthy:'<p>• 在新的关系中也保持边界意识，不因熟悉而放松警惕</p><p>• 定期自查：我最近有没有忽略自己的需求？</p><p>• 帮助身边边界模糊的朋友，分享你的经验</p>',porous:'<p>• <strong>"延迟回应"练习：</strong>当别人提出请求时，不要立刻答应，先说"让我想想"，给自己思考的空间</p><p>• <strong>从小事说起：</strong>先在低风险的场景练习拒绝（如推销电话），逐步过渡到更亲近的关系</p><p>• <strong>区分善良和讨好：</strong>善良是出于真心的帮助，讨好是因为恐惧而妥协。问自己"我是真的想帮，还是怕被讨厌？"</p><p>• <strong>建立"情绪账户"：</strong>你的情绪能量是有限的，过度支出会导致崩溃。留出至少30%给自己</p>',rigid:'<p>• <strong>"小窗口"练习：</strong>每周选一个信任的人，分享一件你通常不会说的小事，逐步拓宽舒适区</p><p>• <strong>区分保护和隔离：</strong>边界是一扇可以打开的门，不是一堵墙。问自己"我是在保护自己，还是在逃避亲密？"</p><p>• <strong>尝试柔性拒绝：</strong>不是只有"好"和"不行"两个选项，可以说"现在不方便，但我们可以换个时间"</p><p>• <strong>觉察信任恐惧：</strong>如果你发现自己很难信任他人，这可能与过去的经历有关，心理咨询可以帮助你安全地探索</p>'};
+    h+=`<div class="desc-block"><h4>💡 改善建议</h4>${tips[p]}</div></div>`;return h;
+  },
+  afterRender(r){
+    const names={healthy:'健康型',porous:'模糊型',rigid:'刚性型'};const clrs=['#10b981','#f59e0b','#6366f1'];
+    new Chart(document.getElementById('bd-chart'),{type:'doughnut',data:{labels:r.entries.map(([k])=>names[k]),datasets:[{data:r.entries.map(([,v])=>v),backgroundColor:clrs,borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{padding:14,font:{size:12}}}}}});
+  }
+},
+/* ==================== SOUL COLOR ==================== */
+{
+  id:'soulcolor',name:'灵魂色彩测试',desc:'探索你内心深处的色彩能量与灵魂底色',icon:'🎨',color:'#d946ef',category:'mental',time:'2-4分钟',mode:'choice',
+  questions:[
+    {t:'如果你的内心是一片风景，它最可能是？',o:[{l:'一片广阔的深海，深邃而平静',v:'blue'},{l:'一座生机盎然的森林，充满生命力',v:'green'},{l:'一片灿烂的星空，神秘而浪漫',v:'purple'}]},
+    {t:'你最被什么样的音乐触动？',o:[{l:'激昂有力、让人热血沸腾的旋律',v:'red'},{l:'空灵悠远、让心灵沉静的乐章',v:'white'},{l:'清新自然、像微风拂过的民谣',v:'green'}]},
+    {t:'朋友们最常用什么词形容你？',o:[{l:'温暖、阳光、像个小太阳',v:'gold'},{l:'深沉、睿智、很有想法',v:'blue'},{l:'大胆、有活力、行动派',v:'red'}]},
+    {t:'你最向往的旅行目的地是？',o:[{l:'充满艺术气息的欧洲古城',v:'purple'},{l:'阳光温暖的地中海小镇',v:'gold'},{l:'雪山或冰原那样纯净辽阔的地方',v:'white'}]},
+    {t:'如果你是一种天气现象，你会是？',o:[{l:'雷雨——强烈、震撼、充满力量',v:'red'},{l:'极光——变幻、绚烂、令人着迷',v:'purple'},{l:'晴天——明亮、温暖、充满希望',v:'gold'}]},
+    {t:'你最享受的独处方式是？',o:[{l:'阅读或思考一些深层的问题',v:'blue'},{l:'在大自然中散步、感受四季变化',v:'green'},{l:'冥想或发呆，让大脑完全放空',v:'white'}]},
+    {t:'你认为人生最重要的是什么？',o:[{l:'活出真实和热烈的自我，不留遗憾',v:'red'},{l:'让周围的人感到温暖和被爱',v:'gold'},{l:'找到内心的宁静和平衡',v:'white'}]},
+    {t:'面对一个复杂的问题时，你倾向于？',o:[{l:'冷静分析，抽丝剥茧找到根本原因',v:'blue'},{l:'顺其自然，相信事情会自然解决',v:'green'},{l:'直接行动，在实践中找到答案',v:'red'}]},
+    {t:'你最希望拥有什么样的生活空间？',o:[{l:'充满艺术品和独特装饰的创意空间',v:'purple'},{l:'阳光充足、木质温馨的舒适小屋',v:'gold'},{l:'有花园阳台、绿植环绕的自然居所',v:'green'}]},
+    {t:'夜深人静时，你的心最接近什么状态？',o:[{l:'平静如水，享受万物归宁的感觉',v:'white'},{l:'思绪深邃，在脑海中整理今天的感悟',v:'blue'},{l:'灵感涌现，想创作或记录些什么',v:'purple'}]}
+  ],
+  calc(ans){const scores={red:0,blue:0,green:0,gold:0,purple:0,white:0};ans.forEach(a=>{if(scores[a]!==undefined)scores[a]++;});const entries=Object.entries(scores).sort((a,b)=>b[1]-a[1]);return{scores,entries,primary:entries[0][0]};},
+  render(r){
+    const names={red:'热情红',blue:'深邃蓝',green:'生机绿',gold:'温暖金',purple:'神秘紫',white:'纯净白'};
+    const clrs={red:'#ef4444',blue:'#3b82f6',green:'#22c55e',gold:'#f59e0b',purple:'#a855f7',white:'#94a3b8'};
+    const bgs={red:'linear-gradient(135deg,#fecaca,#fca5a5)',blue:'linear-gradient(135deg,#bfdbfe,#93c5fd)',green:'linear-gradient(135deg,#bbf7d0,#86efac)',gold:'linear-gradient(135deg,#fef3c7,#fde68a)',purple:'linear-gradient(135deg,#e9d5ff,#d8b4fe)',white:'linear-gradient(135deg,#f1f5f9,#e2e8f0)'};
+    const descs={red:'你的灵魂燃烧着热情的红色火焰。你充满活力、勇气和行动力，面对生活从不退缩。你的存在就像一团火，能点燃身边每个人的热情。你追求真实和自由，不愿被规则束缚。你的能量是强大的，当你全力以赴时，没有什么能阻挡你。',blue:'你的灵魂拥有深邃的蓝色光芒。你善于思考、追求智慧、内心世界如大海般深不可测。你沉稳、理性、有洞察力，总能看到事物的本质。你享受独处的时光，在安静中找到力量和灵感。你的深度让真正了解你的人深感着迷。',green:'你的灵魂散发着生机勃勃的绿色能量。你如同春天的森林，充满生命力、包容力和治愈力。你与自然有着天然的连接，追求成长和平衡。你温和而坚韧，能给身边的人带来安宁和希望。你相信万物自有节奏，不急不躁地活出自己的节拍。',gold:'你的灵魂闪耀着温暖的金色光芒。你就像一轮暖阳，走到哪里都能让人感到温暖和希望。你乐观、慷慨、富有感染力，天生就是给予爱和光的人。你重视人与人之间的连接，相信善意和温暖能改变世界。',purple:'你的灵魂笼罩着神秘的紫色光晕。你有着与生俱来的灵性和创造力，内心世界丰富而独特。你被美、艺术和一切超越日常的事物吸引。你是人群中独特的存在，不追随潮流，而是创造属于自己的风格。你的想象力和直觉是你最强大的天赋。',white:'你的灵魂散发着纯净的白色光芒。你追求内心的平静和精神的纯粹，不被外界的纷扰所动摇。你有一种超然的气质，让接近你的人也感到宁静。你重视简单和本真，在纷繁复杂的世界中保持清醒和从容。'};
+    const traits={red:'勇气、热情、行动力、领导力、真实',blue:'智慧、深度、理性、洞察力、沉稳',green:'治愈、包容、成长、平衡、生命力',gold:'温暖、乐观、慷慨、希望、感染力',purple:'创造力、灵性、独特、想象力、直觉',white:'宁静、纯粹、从容、超然、清醒'};
+    const total=r.entries.reduce((a,[,v])=>a+v,0)||1;const p=r.primary;
+    let h=`<div class="result-card"><div class="result-title">灵魂色彩</div><div class="result-subtitle">你的灵魂底色是</div>
+    <div style="text-align:center;margin:18px 0"><div style="display:inline-block;width:120px;height:120px;border-radius:50%;background:${bgs[p]};border:4px solid ${clrs[p]};box-shadow:0 0 30px ${clrs[p]}40;display:flex;align-items:center;justify-content:center"><span style="font-size:1.5rem;font-weight:700;color:${clrs[p]}">${names[p]}</span></div></div>
+    <div class="chart-wrap"><canvas id="sc-chart"></canvas></div>`;
+    r.entries.forEach(([k,v])=>{if(v>0)h+=`<div class="trait-bar"><div class="trait-label" style="min-width:60px">${names[k]}</div><div class="trait-track"><div class="trait-fill" style="width:${Math.round(v/total*100)}%;background:${clrs[k]}"></div></div><div class="trait-value">${Math.round(v/total*100)}%</div></div>`;});
+    h+=`<div class="desc-block"><h4>${names[p]}</h4><p>${descs[p]}</p></div>`;
+    h+=`<div class="desc-block"><h4>✨ 核心特质</h4><p>${traits[p]}</p></div>`;
+    const secondary=r.entries.length>1&&r.entries[1][1]>0?r.entries[1][0]:null;
+    if(secondary){h+=`<div class="desc-block"><h4>🎨 辅助色彩：${names[secondary]}</h4><p>你的灵魂中还融入了${names[secondary]}的能量。${names[p]}与${names[secondary]}的结合，让你既有${names[p]}的${traits[p].split('、')[0]}，又有${names[secondary]}的${traits[secondary].split('、')[0]}，形成了独特的色彩组合。</p></div>`;}
+    h+=`</div>`;return h;
+  },
+  afterRender(r){
+    const names={red:'热情红',blue:'深邃蓝',green:'生机绿',gold:'温暖金',purple:'神秘紫',white:'纯净白'};
+    const clrs=['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#94a3b8'];
+    new Chart(document.getElementById('sc-chart'),{type:'doughnut',data:{labels:r.entries.filter(([,v])=>v>0).map(([k])=>names[k]),datasets:[{data:r.entries.filter(([,v])=>v>0).map(([,v])=>v),backgroundColor:r.entries.filter(([,v])=>v>0).map(([k])=>{const ci={red:0,blue:1,green:2,gold:3,purple:4,white:5};return clrs[ci[k]];}),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{padding:14,font:{size:11}}}}}});
+  }
+},
+/* ==================== SOCIAL PERSONALITY ==================== */
+{
+  id:'social',name:'潜在社交人格测试',desc:'发现你在社交场景中的真实角色与隐藏能力',icon:'🎭',color:'#0891b2',category:'mental',time:'3-5分钟',mode:'choice',
+  questions:[
+    {t:'走进一个派对现场，你的第一反应是？',o:[{l:'观察全场形势，决定接下来怎么行动',v:'leader'},{l:'找一个安静的角落，默默观察在场的人',v:'observer'},{l:'融入人群，很快就跟大家打成一片',v:'performer'}]},
+    {t:'朋友A和朋友B吵架了，你会？',o:[{l:'分别跟两人聊聊，想办法让他们和好',v:'connector'},{l:'安慰情绪更糟的那一方，陪伴他/她',v:'supporter'},{l:'客观分析双方立场，评价谁更有道理',v:'analyst'}]},
+    {t:'团队讨论陷入僵局时，你通常？',o:[{l:'直接提出方案拍板，推动讨论继续',v:'leader'},{l:'引导双方交换观点，寻找折中方案',v:'connector'},{l:'安静听完所有人意见后才发表看法',v:'observer'}]},
+    {t:'公司年会上，你最可能在做什么？',o:[{l:'上台表演节目或主动活跃气氛',v:'performer'},{l:'帮忙布置场地、服务同事、确保一切顺利',v:'supporter'},{l:'和几个人在角落里聊行业趋势和想法',v:'analyst'}]},
+    {t:'一群人去旅行，你通常负责？',o:[{l:'制定行程、订酒店、安排交通',v:'leader'},{l:'负责拍照记录、带动大家玩得开心',v:'performer'},{l:'照顾大家的需求，准备零食药品',v:'supporter'}]},
+    {t:'在社交媒体上，你更倾向于？',o:[{l:'转发有趣的内容，@朋友分享',v:'connector'},{l:'默默浏览，很少发布或评论',v:'observer'},{l:'发表有深度的观点或专业分析',v:'analyst'}]},
+    {t:'新同事入职，你会？',o:[{l:'主动安排任务，帮助快速融入工作',v:'leader'},{l:'介绍他/她认识团队里的每个人',v:'connector'},{l:'细心帮他/她熟悉环境和工作流程',v:'supporter'}]},
+    {t:'聚餐时大家沉默了，你会？',o:[{l:'讲个笑话或发起一个有趣的话题',v:'performer'},{l:'觉得安静也挺好的，不觉得尴尬',v:'observer'},{l:'提出一个引人思考的问题引发讨论',v:'analyst'}]},
+    {t:'你最有成就感的时刻是？',o:[{l:'成功撮合了两个朋友认识或合作',v:'connector'},{l:'自己的表现得到了众人的掌声和关注',v:'performer'},{l:'默默帮助了别人，看到对方开心',v:'supporter'}]},
+    {t:'面对群体冲突时，你会？',o:[{l:'站出来调停，做最终的裁决',v:'leader'},{l:'退后一步，冷静观察事态发展',v:'observer'},{l:'分析冲突的根源，提出解决框架',v:'analyst'}]},
+    {t:'朋友生日你最可能？',o:[{l:'策划一个惊喜派对，制造难忘氛围',v:'performer'},{l:'精心准备一份贴心的礼物',v:'supporter'},{l:'组织一群朋友一起庆祝',v:'connector'}]},
+    {t:'读完一本好书后你最想？',o:[{l:'写一篇详细的书评或读书笔记',v:'analyst'},{l:'推荐给朋友，组织一场读书讨论',v:'leader'},{l:'自己慢慢消化和反思',v:'observer'}]}
+  ],
+  calc(ans){const scores={leader:0,connector:0,observer:0,performer:0,supporter:0,analyst:0};ans.forEach(a=>{if(scores[a]!==undefined)scores[a]++;});const entries=Object.entries(scores).sort((a,b)=>b[1]-a[1]);return{scores,entries,primary:entries[0][0]};},
+  render(r){
+    const names={leader:'主导者',connector:'连接者',observer:'观察者',performer:'表演者',supporter:'支持者',analyst:'分析者'};
+    const clrs={leader:'#ef4444',connector:'#f59e0b',observer:'#6366f1',performer:'#ec4899',supporter:'#10b981',analyst:'#0ea5e9'};
+    const icons={leader:'👑',connector:'🔗',observer:'👁️',performer:'🌟',supporter:'🤝',analyst:'🧩'};
+    const descs={leader:'你是天生的领导者和决策者。在社交场景中，你习惯性地掌控局面、制定方向、推动事情发展。你有强大的责任感和执行力，别人自然地信赖你的判断。你的存在让团队有方向感和安全感。注意：学会适时放手，让他人也有表现的机会，你不必永远背负最重的责任。',connector:'你是人际关系的编织者。你善于发现不同人之间的共同点，把合适的人连接在一起。你的朋友圈广泛且多元，你是很多社交网络的枢纽。你天生懂得"关系"的力量，知道人与人的连接可以创造巨大的价值。注意：在为他人牵线搭桥的同时，也要经营好自己的核心关系。',observer:'你是社交场景中安静而敏锐的洞察者。你不急于表达，而是先用心观察和理解周围的人和环境。你的观察力让你对人性有着深刻的理解，你总能看到别人忽略的细节。你的意见虽然不多，但往往直击要害。注意：适时地分享你的观察和想法，你的洞见对他人很有价值。',performer:'你是社交舞台上的焦点和气氛担当。你有感染力、表现欲和创造力，天生就能吸引众人的目光。你善于用幽默、故事和表演让每一次聚会都变得难忘。你的热情和能量是团队中不可或缺的催化剂。注意：聚光灯之外的安静时刻同样重要，学会享受不被关注的自在。',supporter:'你是默默付出的温暖力量。你细心、体贴、善于倾听，总是在别人需要的时候出现。你不追求聚光灯，但你的存在让身边的每个人都感到安心和被关爱。你是团队中最可靠的后盾。注意：你的付出同样值得被看见和感谢，不要总是把自己放在最后。',analyst:'你是社交场景中的理性之声。你善于观察问题的本质，给出有深度的分析和建议。你的思维清晰、逻辑严密，能在混乱中找到秩序。你不随波逐流，保持独立思考。注意：在理性分析的同时也关注情感的温度，有时人们需要的不是解决方案而是被理解。'};
+    const total=r.entries.reduce((a,[,v])=>a+v,0)||1;const p=r.primary;
+    let h=`<div class="result-card"><div class="result-title">社交人格</div><div class="result-subtitle">你的潜在社交角色是</div>
+    <div class="result-badge"><span style="background:${clrs[p]};font-size:1.1rem">${icons[p]} ${names[p]}</span></div>
+    <div class="chart-wrap"><canvas id="soc-chart"></canvas></div>`;
+    r.entries.forEach(([k,v])=>{if(v>0)h+=`<div class="trait-bar"><div class="trait-label" style="min-width:52px">${icons[k]}${names[k]}</div><div class="trait-track"><div class="trait-fill" style="width:${Math.round(v/total*100)}%;background:${clrs[k]}"></div></div><div class="trait-value">${Math.round(v/total*100)}%</div></div>`;});
+    h+=`<div class="desc-block"><h4>${icons[p]} ${names[p]}</h4><p>${descs[p]}</p></div>`;
+    const secondary=r.entries.length>1&&r.entries[1][1]>0?r.entries[1][0]:null;
+    if(secondary){h+=`<div class="desc-block"><h4>🔄 辅助角色：${icons[secondary]} ${names[secondary]}</h4><p>除了主要的${names[p]}角色，你在社交中也经常展现${names[secondary]}的特质。${names[p]}与${names[secondary]}的组合让你能够灵活地在不同社交场景中切换角色，应对各种人际情境。</p></div>`;}
+    const combos={leader_performer:'你是"舞台上的指挥家"——既能引领方向，又能感染全场。',leader_analyst:'你是"战略家"——决策果断且分析深入，团队的核心大脑。',connector_performer:'你是"社交蝴蝶"——人脉广泛且魅力四射，聚会的灵魂人物。',connector_supporter:'你是"温暖的桥梁"——不仅连接人，还用关怀加固每段关系。',observer_analyst:'你是"幕后军师"——沉静观察加深度分析，提供最有价值的洞见。',supporter_observer:'你是"安静的守护者"——默默关注着每个人，在需要时给予最恰当的支持。'};
+    if(secondary){const comboKey=p+'_'+secondary;const comboKey2=secondary+'_'+p;const combo=combos[comboKey]||combos[comboKey2];if(combo)h+=`<div class="desc-block"><h4>🏷️ 你的专属标签</h4><p>${combo}</p></div>`;}
+    h+=`</div>`;return h;
+  },
+  afterRender(r){
+    const names={leader:'主导者',connector:'连接者',observer:'观察者',performer:'表演者',supporter:'支持者',analyst:'分析者'};
+    const clrs=['#ef4444','#f59e0b','#6366f1','#ec4899','#10b981','#0ea5e9'];
+    new Chart(document.getElementById('soc-chart'),{type:'radar',data:{labels:r.entries.map(([k])=>names[k]),datasets:[{label:'得分',data:r.entries.map(([,v])=>v),backgroundColor:'rgba(8,145,178,.2)',borderColor:'#0891b2',pointBackgroundColor:clrs,pointRadius:5,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:Math.max(...r.entries.map(([,v])=>v))+1,ticks:{display:false},pointLabels:{font:{size:11,weight:'600'}}}},plugins:{legend:{display:false}}}});
+  }
+}
+];
+
+const MBTI_INFO={
+  ISTJ:{title:'尽职尽责的检查员',desc:'你务实可靠、做事有条理，是值得信赖的执行者。你尊重传统和规则，注重细节和事实。在工作中你表现出强烈的责任感和使命必达的精神。'},
+  ISFJ:{title:'温暖忠诚的守护者',desc:'你善良体贴、忠诚可靠，是身边人的温暖港湾。你善于照顾他人的感受，默默付出而不求回报。'},
+  INFJ:{title:'富有远见的提倡者',desc:'你深邃而理想主义，拥有独特的洞察力和同理心。你追求人生的意义和目标，希望用自己的方式让世界变得更好。'},
+  INTJ:{title:'独立思考的建筑师',desc:'你是天生的战略家，拥有强大的分析能力和远见。你独立自主、追求卓越，善于制定和执行长期计划。'},
+  ISTP:{title:'灵巧务实的鉴赏家',desc:'你冷静理性、心灵手巧，善于解决实际问题。你喜欢探索事物的运作原理，面对危机时能保持冷静果断。'},
+  ISFP:{title:'自由随性的探险家',desc:'你温和友善、感受力强，有独特的审美品味。你活在当下，享受生活中的美好瞬间。'},
+  INFP:{title:'理想主义的调停者',desc:'你富有想象力和同理心，内心世界丰富而深邃。你追求真善美，希望活出真实的自我。'},
+  INTP:{title:'好奇善思的逻辑学家',desc:'你思维敏捷、求知欲强，喜欢探索复杂的理论问题。你重视逻辑和精确性，常常沉浸在自己的思考世界中。'},
+  ESTP:{title:'大胆直率的企业家',desc:'你精力充沛、行动力强，喜欢冒险和挑战。你善于把握当下机会，灵活应变。'},
+  ESFP:{title:'热情洋溢的表演者',desc:'你开朗热情、充满活力，是天生的生活艺术家。你善于享受当下，把快乐传递给每个人。'},
+  ENFP:{title:'热情洋溢的竞选者',desc:'你充满创造力和热情，善于发现生活中的可能性。你人际关系广泛，能够激励和启发他人。'},
+  ENTP:{title:'机智善辩的辩论家',desc:'你聪明机智、思维活跃，喜欢挑战既有观念。你善于辩论和创新，不断寻找新的可能性。'},
+  ESTJ:{title:'高效果断的管理者',desc:'你组织能力强、注重效率，是天生的管理者。你尊重秩序和传统，做事果断干练。'},
+  ESFJ:{title:'热心周到的执政官',desc:'你热情友善、乐于助人，是出色的团队协调者。你重视和谐的人际关系，善于照顾每个人。'},
+  ENFJ:{title:'富有魅力的主角',desc:'你充满魅力和感染力，是天生的领袖和导师。你善于理解和激励他人，希望帮助每个人发挥潜能。'},
+  ENTJ:{title:'果断自信的指挥官',desc:'你自信果断、战略思维强，是天生的领导者。你善于制定宏大目标并带领团队实现。'}
+};
+
+/* =============================== USER MANAGEMENT =============================== */
+function getUsers(){try{return JSON.parse(localStorage.getItem('psy_users'))||{};}catch(e){return{};}}
+function saveUsers(u){localStorage.setItem('psy_users',JSON.stringify(u));}
+function getCurUser(){return localStorage.getItem('psy_curuser')||null;}
+function setCurUser(n){localStorage.setItem('psy_curuser',n);}
+function getUserData(){const u=getUsers(),n=getCurUser();return n&&u[n]?u[n]:null;}
+function saveTestResult(testId,result){
+  const u=getUsers(),n=getCurUser();if(!n||!u[n])return;
+  if(!u[n].tests)u[n].tests={};
+  u[n].tests[testId]={result,date:new Date().toISOString().slice(0,10),time:new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})};
+  saveUsers(u);
+}
+const AVATAR_COLORS=['#6366f1','#ec4899','#10b981','#f59e0b','#ef4444','#8b5cf6','#14b8a6','#f97316'];
+function getAvatarColor(name){let h=0;for(let i=0;i<name.length;i++)h=name.charCodeAt(i)+((h<<5)-h);return AVATAR_COLORS[Math.abs(h)%AVATAR_COLORS.length];}
+
+/* =============================== APP STATE =============================== */
+let currentView='home',currentTest=null,currentQ=0,answers=[],activeCategory='all',menuOpen=false;
+
+/* =============================== RENDER NAV =============================== */
+function renderNav(){
+  const user=getUserData(),nr=document.getElementById('nav-right');
+  if(user){
+    const c=getAvatarColor(user.name);
+    nr.innerHTML=`<div class="user-chip" onclick="toggleMenu()"><div class="avatar" style="background:${c}">${user.name[0].toUpperCase()}</div><span>${user.name}</span></div>`;
+    document.getElementById('user-menu').innerHTML=`
+      <div class="user-menu-item" onclick="showView('profile')">📊 我的档案</div>
+      <div class="user-menu-item" onclick="showView('report')">📋 综合报告</div>
+      <div class="user-menu-item" style="color:#ef4444" onclick="logout()">🚪 退出登录</div>`;
+  }else{
+    nr.innerHTML=`<button class="nav-btn" onclick="showAuth('login')">登录</button><button class="nav-btn primary" onclick="showAuth('register')">注册</button>`;
+  }
+}
+function toggleMenu(){menuOpen=!menuOpen;document.getElementById('user-menu').classList.toggle('show',menuOpen);}
+document.addEventListener('click',e=>{if(!e.target.closest('.user-chip')&&!e.target.closest('.user-menu')){menuOpen=false;document.getElementById('user-menu').classList.remove('show');}});
+
+/* =============================== AUTH =============================== */
+function showAuth(mode){
+  const m=document.getElementById('auth-modal'),c=document.getElementById('auth-content');
+  m.classList.add('show');
+  if(mode==='register'){
+    c.innerHTML=`<h2>创建账号</h2><p>注册后可保存测试记录和查看综合报告</p>
+    <div class="form-group"><label>用户名</label><input class="form-input" id="reg-name" placeholder="输入你的昵称" maxlength="12"></div>
+    <div class="form-group"><label>密码</label><input class="form-input" id="reg-pwd" type="password" placeholder="设置密码"></div>
+    <div class="form-error" id="reg-err"></div>
+    <button class="form-submit" onclick="doRegister()">注册</button>
+    <div class="form-switch">已有账号？<a onclick="showAuth('login')">立即登录</a></div>`;
+  }else{
+    c.innerHTML=`<h2>欢迎回来</h2><p>登录查看你的测试记录和综合报告</p>
+    <div class="form-group"><label>用户名</label><input class="form-input" id="log-name" placeholder="输入用户名"></div>
+    <div class="form-group"><label>密码</label><input class="form-input" id="log-pwd" type="password" placeholder="输入密码"></div>
+    <div class="form-error" id="log-err"></div>
+    <button class="form-submit" onclick="doLogin()">登录</button>
+    <div class="form-switch">没有账号？<a onclick="showAuth('register')">立即注册</a></div>`;
+  }
+}
+function closeAuth(){document.getElementById('auth-modal').classList.remove('show');}
+document.getElementById('auth-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeAuth();});
+function showErr(id,msg){const el=document.getElementById(id);el.textContent=msg;el.style.display='block';}
+function doRegister(){
+  const name=document.getElementById('reg-name').value.trim(),pwd=document.getElementById('reg-pwd').value;
+  if(!name)return showErr('reg-err','请输入用户名');
+  if(name.length<2)return showErr('reg-err','用户名至少2个字符');
+  if(!pwd||pwd.length<3)return showErr('reg-err','密码至少3个字符');
+  const u=getUsers();
+  if(u[name])return showErr('reg-err','用户名已存在');
+  u[name]={name,pwd,tests:{},created:new Date().toISOString().slice(0,10)};
+  saveUsers(u);setCurUser(name);closeAuth();renderNav();showView('home');
+}
+function doLogin(){
+  const name=document.getElementById('log-name').value.trim(),pwd=document.getElementById('log-pwd').value;
+  if(!name||!pwd)return showErr('log-err','请输入用户名和密码');
+  const u=getUsers();
+  if(!u[name]||u[name].pwd!==pwd)return showErr('log-err','用户名或密码错误');
+  setCurUser(name);closeAuth();renderNav();showView('home');
+}
+function logout(){setCurUser('');renderNav();showView('home');menuOpen=false;document.getElementById('user-menu').classList.remove('show');}
+
+/* =============================== VIEWS =============================== */
+function showView(view,data){
+  currentView=view;menuOpen=false;document.getElementById('user-menu').classList.remove('show');
+  const root=document.getElementById('app-root');
+  if(view==='home')renderHome(root);
+  else if(view==='quiz')renderQuiz(root,data);
+  else if(view==='result')renderResult(root,data);
+  else if(view==='profile')renderProfile(root);
+  else if(view==='report')renderReport(root);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* =============================== HOME =============================== */
+function getResultSummary(tid,r){
+  if(tid==='mbti')return r.type+'-'+r.identity;
+  if(tid==='attachment'){const n={secure:'安全型',anxious:'焦虑型',avoidant:'回避型',fearful:'恐惧回避型'};return n[r.primary]||'';}
+  if(tid==='bigfive'){const names={O:'开放性',C:'尽责性',E:'外向性',A:'宜人性',N:'神经质'};const top=r.pcts.reduce((a,b)=>a.pct>b.pct?a:b);return names[top.key]+' '+top.pct+'%';}
+  if(tid==='career'){const n={R:'实际',I:'研究',A:'艺术',S:'社会',En:'企业',Co:'常规'};return(r.top3||[]).map(k=>n[k]||k).join('·')+'型';}
+  if(tid==='eq')return 'EQ '+r.eqScore+'/100';
+  if(tid==='love'){const n={words:'肯定言语',time:'高质量时间',touch:'身体接触',gifts:'礼物',service:'服务行动'};return n[r.primary]||'';}
+  if(tid==='enneagram'){const n={T1:'1号完美',T2:'2号助人',T3:'3号成就',T4:'4号自我',T5:'5号探索',T6:'6号忠诚',T7:'7号活跃',T8:'8号挑战',T9:'9号和平'};return n[r.primary]||'';}
+  if(tid==='boundary'){const n={healthy:'健康型',porous:'模糊型',rigid:'刚性型'};return n[r.primary]||'';}
+  if(tid==='soulcolor'){const n={red:'热情红',blue:'深邃蓝',green:'生机绿',gold:'温暖金',purple:'神秘紫',white:'纯净白'};return n[r.primary]||'';}
+  if(tid==='social'){const n={leader:'主导者',connector:'连接者',observer:'观察者',performer:'表演者',supporter:'支持者',analyst:'分析者'};return n[r.primary]||'';}
+  return'已完成';
+}
+function renderHome(root){
+  const user=getUserData();
+  const catTabsHtml=CATEGORIES.map(c=>`<div class="cat-tab${activeCategory===c.id?' active':''}" onclick="filterCat('${c.id}')">${c.icon} ${c.name}</div>`).join('');
+  const groups={};
+  TESTS.forEach(t=>{if(!groups[t.category])groups[t.category]=[];groups[t.category].push(t);});
+  let testsHtml='';
+  const catsToShow=activeCategory==='all'?CATEGORIES.filter(c=>c.id!=='all'):[CATEGORIES.find(c=>c.id===activeCategory)].filter(Boolean);
+  catsToShow.forEach(cat=>{
+    const tests=groups[cat.id]||[];
+    if(!tests.length)return;
+    testsHtml+=`<div class="cat-section"><div class="cat-header"><h2>${cat.icon} ${cat.name}</h2><span>${cat.desc||''}</span></div><div class="test-grid">${tests.map(t=>{
+      const done=user&&user.tests&&user.tests[t.id];
+      const summary=done?getResultSummary(t.id,user.tests[t.id].result):'';
+      return`<div class="test-card" onclick="startTest('${t.id}')">
+        <div class="test-icon" style="background:${t.color}12;color:${t.color}">${t.icon}</div>
+        <div class="test-card-info"><h3>${t.name}</h3><p>${t.desc}</p>
+        <div class="test-meta"><span>${t.questions.length} 题</span><span>${t.time}</span></div>
+        ${done?`<div style="margin-top:8px;padding:6px 12px;background:${t.color}10;border-radius:8px;font-size:.85rem;color:${t.color};font-weight:600;display:inline-block">📊 ${summary}</div>`:''}</div>
+        ${done?'<div class="done-badge">✓ 已完成</div>':''}
+      </div>`;
+    }).join('')}</div></div>`;
+  });
+  root.innerHTML=`<div class="hero"><h1>心灵探索</h1><p>综合心理测评中心 — 探索真实的自我</p></div>
+  <div class="container"><div class="cat-tabs">${catTabsHtml}</div>${testsHtml}
+  ${user?`<div style="margin-top:16px;text-align:center"><button class="nav-btn primary" onclick="showView('report')" style="padding:10px 28px;font-size:.92rem;border-radius:12px">📋 查看综合报告</button></div>`:
+  `<div style="margin-top:24px;text-align:center;padding:28px;background:#fff;border-radius:var(--radius);border:1px solid var(--border)"><p style="color:var(--sub);margin-bottom:12px">登录后可保存测试记录、查看综合报告和个人建议</p><button class="nav-btn primary" onclick="showAuth('register')" style="padding:10px 24px">立即注册</button></div>`}
+  </div>`;
+}
+function filterCat(id){activeCategory=id;showView('home');}
+
+/* =============================== QUIZ =============================== */
+function startTest(id,force){
+  const user=getUserData();
+  if(!force&&user&&user.tests&&user.tests[id]){
+    currentTest=TESTS.find(t=>t.id===id);
+    showView('result',user.tests[id].result);
+    return;
+  }
+  currentTest=TESTS.find(t=>t.id===id);currentQ=0;answers=[];
+  showView('quiz');
+}
+function renderQuiz(root){
+  root.innerHTML=`<div class="container" style="padding-top:8px">
+    <div class="back-btn" onclick="showView('home')">← 返回首页</div>
+    <div class="progress-text" id="prog-text"></div>
+    <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+    <div class="question-card" id="q-card"></div>
+    <div id="quiz-nav" style="margin-top:12px;text-align:center"></div></div>`;
+  renderQuestion();
+}
+function renderQuestion(){
+  const q=currentTest.questions[currentQ],total=currentTest.questions.length;
+  document.getElementById('prog-text').textContent=`${currentQ+1} / ${total}`;
+  document.getElementById('prog-bar').style.width=`${(currentQ/total)*100}%`;
+  const card=document.getElementById('q-card');
+  card.style.animation='none';card.offsetHeight;card.style.animation='fadeIn .3s';
+  if(currentTest.mode==='likert'){
+    card.innerHTML=`<h3>${q.t}</h3><div class="likert-wrap">
+    <div class="likert-labels"><span>同意</span><span>不同意</span></div>
+    <div class="likert-scale">
+      <div class="likert-btn s3 g3" onclick="pickLikert(1,this)"></div>
+      <div class="likert-btn s2 g2" onclick="pickLikert(2,this)"></div>
+      <div class="likert-btn s1 g1" onclick="pickLikert(3,this)"></div>
+      <div class="likert-btn s0 gn" onclick="pickLikert(4,this)"></div>
+      <div class="likert-btn s1 p1" onclick="pickLikert(5,this)"></div>
+      <div class="likert-btn s2 p2" onclick="pickLikert(6,this)"></div>
+      <div class="likert-btn s3 p3" onclick="pickLikert(7,this)"></div>
+    </div></div>`;
+  }else{
+    card.innerHTML=`<h3>${q.t}</h3><div class="options">${q.o.map(o=>`<div class="option-btn" onclick="pickOption('${o.v}',this)">${o.l}</div>`).join('')}</div>`;
+  }
+  document.getElementById('quiz-nav').innerHTML=currentQ>0?`<button class="nav-btn" onclick="prevQuestion()" style="font-size:.85rem;padding:8px 20px">← 上一题</button>`:'';
+}
+function pickLikert(val,el){
+  document.querySelectorAll('.likert-btn').forEach(b=>{b.style.pointerEvents='none';b.classList.remove('sel');});
+  el.classList.add('sel');
+  answers.push(val);
+  setTimeout(()=>{currentQ++;if(currentQ>=currentTest.questions.length)finishTest();else renderQuestion();},300);
+}
+function pickOption(val,el){
+  document.querySelectorAll('.option-btn').forEach(b=>{b.style.pointerEvents='none';b.style.opacity='.5';});
+  el.style.opacity='1';el.style.borderColor='var(--accent)';el.style.background='#eef2ff';el.style.color='var(--accent)';el.style.fontWeight='500';
+  answers.push(val);
+  setTimeout(()=>{currentQ++;if(currentQ>=currentTest.questions.length)finishTest();else renderQuestion();},300);
+}
+function prevQuestion(){if(currentQ>0){currentQ--;answers.pop();renderQuestion();}}
+function finishTest(){
+  const result=currentTest.calc(answers);
+  saveTestResult(currentTest.id,result);
+  showView('result',result);
+}
+
+/* =============================== RESULT =============================== */
+function renderResult(root,result){
+  root.innerHTML=`<div class="container" style="padding-top:8px">
+    <div class="back-btn" onclick="showView('home')">← 返回首页</div>
+    <div id="result-content"></div>
+    <button class="restart-btn" onclick="startTest('${currentTest.id}',true)">重新测试</button>
+    <button class="home-btn" onclick="showView('home')">返回首页</button></div>`;
+  document.getElementById('result-content').innerHTML=currentTest.render(result);
+  if(currentTest.afterRender)setTimeout(()=>currentTest.afterRender(result),100);
+}
+
+/* =============================== PROFILE =============================== */
+function renderProfile(root){
+  const user=getUserData();
+  if(!user){showAuth('login');showView('home');return;}
+  const c=getAvatarColor(user.name);
+  const tests=user.tests||{};
+  const count=Object.keys(tests).length;
+  let historyHtml='';
+  if(count===0){historyHtml='<div style="text-align:center;padding:32px;color:var(--sub)">还没有完成任何测试，快去探索吧！</div>';}
+  else{
+    Object.entries(tests).sort((a,b)=>b[1].date.localeCompare(a[1].date)).forEach(([tid,data])=>{
+      const t=TESTS.find(x=>x.id===tid);if(!t)return;
+      let badge='';
+      if(tid==='mbti')badge=data.result.type+'-'+data.result.identity;
+      else if(tid==='attachment'){const n={secure:'安全型',anxious:'焦虑型',avoidant:'回避型',fearful:'恐惧回避型'};badge=n[data.result.primary]||'';}
+      else if(tid==='career'){const n={R:'实',I:'研',A:'艺',S:'社',En:'企',Co:'常'};badge=(data.result.top3||[]).map(k=>n[k]||k).join('')+'型';}
+      else if(tid==='eq')badge='EQ '+data.result.eqScore;
+      else if(tid==='love'){const n={words:'言语',time:'时间',touch:'接触',gifts:'礼物',service:'服务'};badge=n[data.result.primary]||'';}
+      else if(tid==='bigfive')badge='已完成';
+      historyHtml+=`<div class="history-item" onclick="reviewResult('${tid}')">
+        <div class="history-icon" style="background:${t.color}12;color:${t.color}">${t.icon}</div>
+        <div class="history-info"><h4>${t.name}</h4><p>${data.date} ${data.time||''}</p></div>
+        <div class="history-result" style="color:${t.color}">${badge}</div></div>`;
+    });
+  }
+  root.innerHTML=`<div class="container" style="padding-top:8px">
+    <div class="back-btn" onclick="showView('home')">← 返回首页</div>
+    <div class="profile-header"><div class="profile-avatar" style="background:${c}40;color:${c}">${user.name[0].toUpperCase()}</div>
+    <div class="profile-info"><h2>${user.name}</h2><p>已完成 ${count}/6 项测试 · 注册于 ${user.created||'--'}</p></div></div>
+    <div class="profile-tabs"><div class="profile-tab active">测试记录</div><div class="profile-tab" onclick="showView('report')">综合报告</div></div>
+    ${historyHtml}</div>`;
+}
+function reviewResult(tid){
+  const user=getUserData();if(!user||!user.tests||!user.tests[tid])return;
+  currentTest=TESTS.find(t=>t.id===tid);
+  showView('result',user.tests[tid].result);
+}
+
+/* =============================== COMPREHENSIVE REPORT =============================== */
+function renderReport(root){
+  const user=getUserData();
+  if(!user){showAuth('login');showView('home');return;}
+  const tests=user.tests||{};
+  const count=Object.keys(tests).length;
+  const total=TESTS.length;
+  let html=`<div class="container" style="padding-top:8px">
+    <div class="back-btn" onclick="showView('home')">← 返回首页</div>
+    <div class="result-card" style="text-align:center"><div class="result-title">个人综合报告</div>
+    <div class="result-subtitle">${user.name}，你已完成 ${count}/${total} 项测评</div>
+    <div class="test-badges" style="justify-content:center">`;
+  TESTS.forEach(t=>{
+    const done=!!tests[t.id];
+    html+=`<span class="test-badge-item" style="background:${done?t.color+'18':'#f3f4f6'};color:${done?t.color:'#9ca3af'}">${done?'✓':' ○ '} ${t.name}</span>`;
+  });
+  html+=`</div></div>`;
+
+  if(count<2){
+    html+=`<div class="report-locked"><p style="font-size:1.1rem;font-weight:600;margin-bottom:8px">完成更多测试解锁综合报告</p><p>至少完成 2 项测试后，系统将为你生成跨维度的综合分析和个性化建议。</p>
+    <button class="nav-btn primary" onclick="showView('home')" style="margin-top:16px;padding:10px 24px">去做测试</button></div></div>`;
+    root.innerHTML=html;return;
+  }
+
+  // Personality section
+  if(tests.mbti||tests.bigfive){
+    html+=`<div class="report-section"><h3>🧠 性格画像</h3>`;
+    if(tests.mbti){
+      const r=tests.mbti.result,info=MBTI_INFO[r.type]||{title:r.type,desc:''};
+      html+=`<p><strong>MBTI类型：${r.type}-${r.identity}</strong>（${info.title}）</p><p>${info.desc}</p>`;
+    }
+    if(tests.bigfive){
+      const r=tests.bigfive.result,names={O:'开放性',C:'尽责性',E:'外向性',A:'宜人性',N:'神经质'};
+      const top=r.pcts.reduce((a,b)=>a.pct>b.pct?a:b);
+      html+=`<p>大五人格中你最突出的特质是<strong>${names[top.key]}（${top.pct}%）</strong>，这意味着${top.pct>=60?{O:'你拥有丰富的好奇心和创造力',C:'你做事非常有条理和自律',E:'你善于社交并从中获取能量',A:'你是一个富有同理心的合作者',N:'你对情绪变化较为敏感'}[top.key]:{O:'你更偏好实际和熟悉的事物',C:'你更灵活随性地处理事务',E:'你更享受安静独处的时光',A:'你更注重独立判断和逻辑',N:'你的情绪非常稳定'}[top.key]}。</p>`;
+    }
+    html+=`</div>`;
+  }
+
+  // Career section
+  if(tests.career){
+    const r=tests.career.result;
+    const names={R:'实际型',I:'研究型',A:'艺术型',S:'社会型',En:'企业型',Co:'常规型'};
+    const jobs={R:'工程、建筑、技术操作',I:'科研、数据分析、医学',A:'设计、写作、艺术创作',S:'教育、咨询、社会服务',En:'管理、销售、创业',Co:'财务、行政、审计'};
+    html+=`<div class="report-section"><h3>💼 职业方向</h3>
+    <p>你的霍兰德职业编码为 <strong>${r.top3.map(k=>names[k][0]).join('')}型</strong>，主导类型为<strong>${names[r.top3[0]]}</strong>。</p>
+    <p>推荐方向：${jobs[r.top3[0]]}。`;
+    if(tests.mbti){
+      const mt=tests.mbti.result.type;
+      if(mt[2]==='T')html+=`结合你理性分析的思维方式，数据驱动和策略规划类的岗位也值得考虑。`;
+      else html+=`结合你重视人际关系和价值观的特点，需要团队协作和同理心的岗位会让你更有成就感。`;
+    }
+    html+=`</p></div>`;
+  }
+
+  // Emotion section
+  if(tests.attachment||tests.love){
+    html+=`<div class="report-section"><h3>💕 情感模式</h3>`;
+    if(tests.attachment){
+      const n={secure:'安全型',anxious:'焦虑型',avoidant:'回避型',fearful:'恐惧回避型'};
+      const r=tests.attachment.result;
+      html+=`<p>你的依恋类型为<strong>${n[r.primary]}</strong>。`;
+      if(r.primary==='secure')html+=`这表明你在关系中有健康的信任基础和情感平衡。`;
+      else if(r.primary==='anxious')html+=`你可能在关系中容易感到不安和需要确认。培养内在安全感和独立兴趣会有帮助。`;
+      else if(r.primary==='avoidant')html+=`你倾向于保持情感距离。尝试小步骤的情感表达，逐步建立亲密。`;
+      else html+=`你在渴望亲密和害怕受伤之间摇摆。建议通过专业支持逐步建立信任。`;
+      html+=`</p>`;
+    }
+    if(tests.love){
+      const n={words:'肯定的言语',time:'高质量时间',touch:'身体接触',gifts:'接收礼物',service:'服务行动'};
+      html+=`<p>你的爱情语言是<strong>${n[tests.love.result.primary]}</strong>。理解并向伴侣表达这一需求，能显著提升关系满意度。</p>`;
+    }
+    // Cross insight
+    if(tests.attachment&&tests.love){
+      const att=tests.attachment.result.primary,ll=tests.love.result.primary;
+      if(att==='anxious'&&ll==='words')html+=`<p style="color:var(--accent)"><em>综合洞察：你特别需要通过言语确认来获得安全感。建议向伴侣坦诚这一需求，同时也练习自我肯定。</em></p>`;
+      else if(att==='avoidant'&&ll==='time')html+=`<p style="color:var(--accent)"><em>综合洞察：虽然你重视独处，但高质量的相处时间对你意义重大。找到陪伴与独处的平衡是关键。</em></p>`;
+      else if(att==='avoidant'&&ll==='touch')html+=`<p style="color:var(--accent)"><em>综合洞察：身体接触是你感受爱的重要方式，但你的回避倾向可能让你难以主动寻求。尝试允许自己享受亲密接触。</em></p>`;
+    }
+    html+=`</div>`;
+  }
+
+  // EQ section
+  if(tests.eq){
+    const r=tests.eq.result;
+    html+=`<div class="report-section"><h3>🎭 情绪智力</h3>
+    <p>你的情商评分为 <strong>${r.eqScore}/100</strong>。`;
+    const dims=r.dims,names={SA:'自我意识',SR:'自我管理',MO:'内在驱动',EM:'同理心',SS:'社交技巧'};
+    const best=Object.entries(dims).sort((a,b)=>b[1]-a[1])[0];
+    const weak=Object.entries(dims).sort((a,b)=>a[1]-b[1])[0];
+    html+=`你在<strong>${names[best[0]]}</strong>方面表现最好，<strong>${names[weak[0]]}</strong>还有提升空间。</p>`;
+    if(tests.mbti){
+      const mt=tests.mbti.result.type;
+      if(mt[2]==='F'&&r.eqScore>=70)html+=`<p>你感性的性格特质与较高的情商相辅相成，这让你在人际交往中拥有天然优势。</p>`;
+      else if(mt[2]==='T'&&weak[0]==='EM')html+=`<p>作为理性思考者，同理心是你可以重点提升的领域。尝试在交流中多关注对方的情绪和感受。</p>`;
+    }
+    html+=`</div>`;
+  }
+
+  // Comprehensive advice
+  html+=`<div class="report-section"><h3>💡 个性化生活建议</h3>`;
+  const advices=generateAdvice(tests);
+  advices.forEach(a=>{html+=`<div class="advice-card">${a}</div>`;});
+  html+=`</div></div>`;
+  root.innerHTML=html;
+}
+
+function generateAdvice(tests){
+  const advices=[];
+  if(tests.mbti){
+    const t=tests.mbti.result.type;
+    if(t[0]==='I')advices.push('🔋 <strong>能量管理：</strong>作为内向者，请重视独处充电的时间。在社交活动后给自己留出恢复空间，你会更有精力应对生活。');
+    else advices.push('🔋 <strong>能量管理：</strong>作为外向者，社交是你的能量来源。但也要学会享受独处，这有助于自我反思和深度思考。');
+    if(t[1]==='N')advices.push('💡 <strong>创意发展：</strong>你的直觉和想象力是宝贵财富。保持阅读、冥想或创作的习惯，让灵感持续流动。');
+    if(t[2]==='F')advices.push('💝 <strong>情感边界：</strong>你的共情能力很强，但要注意保护自己的情绪边界，避免过度吸收他人的负面情绪。');
+    if(t[3]==='P')advices.push('📅 <strong>时间管理：</strong>你喜欢灵活性，但适度的计划和截止日期能帮助你更高效地实现目标。试试"弹性计划"法。');
+    if(t[3]==='J')advices.push('🌿 <strong>灵活适应：</strong>你的组织能力很强，但生活中充满变数。练习接受不完美和意外，会让你更加从容。');
+  }
+  if(tests.attachment){
+    const p=tests.attachment.result.primary;
+    if(p==='anxious')advices.push('🧘 <strong>安全感建设：</strong>你的不安全感可能源自童年经历。练习正念冥想和自我安抚技巧，从内在建立稳固的安全感。');
+    if(p==='avoidant')advices.push('💬 <strong>情感开放：</strong>尝试每天向亲近的人分享一件小事和你的感受。逐步打开心扉，你会发现亲密关系带来的温暖远大于风险。');
+    if(p==='fearful')advices.push('🌱 <strong>逐步信任：</strong>你内心渴望连接但害怕受伤。从低风险的社交开始，逐步建立信任。必要时寻求专业心理咨询的支持。');
+  }
+  if(tests.eq){
+    const r=tests.eq.result;
+    if(r.eqScore<65)advices.push('📚 <strong>情商提升：</strong>情商是可以通过练习提升的。推荐练习"情绪日记"——每天记录3个情绪时刻，包括触发事件、你的反应和更好的应对方式。');
+  }
+  if(tests.career&&tests.mbti){
+    advices.push('🎯 <strong>职业规划：</strong>结合你的人格特质和职业倾向，建议你在求职时优先考虑那些既能发挥你天赋又符合你价值观的岗位。不要仅仅追求薪资，工作与性格的匹配度对长期满意度至关重要。');
+  }
+  if(advices.length===0){
+    advices.push('🌟 <strong>开始探索：</strong>完成更多测试后，系统会基于你的多维数据生成更精准的个性化建议。每一项测试都是了解自己的一扇窗！');
+  }
+  return advices;
+}
+
+/* =============================== INIT =============================== */
+renderNav();
+showView('home');
+</script>
+</body>
+</html>
